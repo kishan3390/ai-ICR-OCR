@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case 06 — Indemnity over 10%</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <script>
+      window.__CASE_DATA__ = {
+        caseName: "Case 06 — Booking amount > 10% + indemnity",
+        packId: "TC-06-INDEMNITY",
+        projectName: "Mahindra Happinest Palghar 2",
+        generatedOn: "13/04/2026",
+        sourceDetails: {
+          sourceName: "Nitin Chaturvedi (Square yards consulting private limited)",
+          sourceContact: "+919892631808",
+          sourceReraId: "",
+        },
+        unitDetails: {
+          typology: "1 BHK B",
+          reraCarpetArea: "328.62 sq.ft. / 30.53 sq.m.",
+          ebvtArea: "61.89 sq.ft. / 5.75 sq.m.",
+          building: "Building 2A",
+          floor: "1",
+          unitNumber: "HP 01-01-02",
+          carParking: "",
+          sourceOfFunding: "Bank",
+          possessionDate: "28th Feb 2027",
+        },
+        prefill: { applicantName: "", applicantDob: "", applicantAddress: "" },
+        flags: { isNri: false, hasConsent: false, hasIndemnity: true },
+        booking: {
+          unit: "HP 01-01-02",
+          tower: "Building 2A",
+          agreementValue: 2200000,
+          bookingAmountReceived: 522827,
+          taxCode: "GST1",
+          paymentMode: "Cheque",
+          paymentPlanType: "CLP",
+          bankName: "AXIS BANK",
+          instrumentNumber: "466726051050",
+          instrumentDate: "04/11/2024",
+        },
+        payments: [
+          { paymentId: "PMT-051", dueDate: "04/11/2024", mode: "Cheque", reference: "Cheque 466726051050", amount: 522827, status: "Received" },
+        ],
+        schedule: [
+          { milestone: "MRP token amount", due: "Booking date", pct: "—", principal: 89008, gst: 0, total: 89008 },
+          { milestone: "Booking amount 1", due: "Booking date", pct: "—", principal: 433819, gst: 0, total: 433819 },
+          { milestone: "Total booking amount", due: "Booking date", pct: "—", principal: 522827, gst: 0, total: 522827 },
+        ],
+      };
+    </script>
+    <script>
+      fetch("./_case_template.html").then(r=>r.text()).then(html=>{
+        document.open(); document.write(html); document.close();
+      });
+    </script>
+  </body>
+</html>
+

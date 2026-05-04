@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case 01 — Clean pack</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <script>
+      window.__CASE_DATA__ = {
+        caseName: "Case 01 — Clean pack (Resident)",
+        packId: "TC-01-CLEAN",
+        projectName: "Mahindra Happinest Palghar 2",
+        generatedOn: "13/04/2026",
+        sourceDetails: {
+          sourceName: "Nitin Chaturvedi (Square yards consulting private limited)",
+          sourceContact: "+919892631808",
+          sourceReraId: "",
+        },
+        unitDetails: {
+          typology: "1 BHK B",
+          reraCarpetArea: "328.62 sq.ft. / 30.53 sq.m.",
+          ebvtArea: "61.89 sq.ft. / 5.75 sq.m.",
+          building: "Building 2A",
+          floor: "3",
+          unitNumber: "HP 02-03-03",
+          carParking: "",
+          sourceOfFunding: "Bank",
+          possessionDate: "28th Feb 2027",
+        },
+        prefill: { applicantName: "", applicantDob: "", applicantAddress: "" },
+        flags: { isNri: false, hasConsent: false, hasIndemnity: false },
+        booking: {
+          unit: "HP 02-03-03",
+          tower: "Building 2A",
+          agreementValue: 2200000,
+          bookingAmountReceived: 152366,
+          taxCode: "GST1",
+          paymentMode: "Cheque",
+          paymentPlanType: "CLP",
+          bankName: "AXIS BANK",
+          instrumentNumber: "466726051050",
+          instrumentDate: "04/11/2024",
+        },
+        payments: [
+          { paymentId: "PMT-001", dueDate: "04/11/2024", mode: "Cheque", reference: "Cheque 466726051050", amount: 152366, status: "Received" },
+          { paymentId: "PMT-002", dueDate: "15/11/2024", mode: "Cheque", reference: "Pending", amount: 50789, status: "Due" },
+        ],
+        schedule: [
+          { milestone: "Token amount", due: "Booking date", pct: "—", principal: 35644, gst: 356, total: 36000 },
+          { milestone: "Booking amount", due: "Booking date", pct: "—", principal: 115214, gst: 1152, total: 116366 },
+          { milestone: "Total booking amount", due: "Booking date", pct: "—", principal: 150858, gst: 1508, total: 152366 },
+          { milestone: "Registration of AFS", due: "Within 30 days", pct: "—", principal: 140801, gst: 0, total: 140801 },
+          { milestone: "Within 45 days (excl. booking)", due: "45 days", pct: "10%", principal: 50286, gst: 503, total: 50789 },
+        ],
+      };
+    </script>
+
+    <iframe src="./_case_template.html" style="display:none"></iframe>
+    <script>
+      // Inline-include the template by fetching and writing it (keeps 10 separate files, single source of layout).
+      fetch("./_case_template.html").then(r=>r.text()).then(html=>{
+        document.open(); document.write(html); document.close();
+      });
+    </script>
+  </body>
+</html>
+

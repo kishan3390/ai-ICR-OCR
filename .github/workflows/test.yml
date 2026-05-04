@@ -1,0 +1,74 @@
+name: Test
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  unit-and-api:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+            docuflow-pro-main/package-lock.json
+      - name: Install root + workspaces
+        run: |
+          npm install
+          npm run install:all
+      - name: Server unit tests
+        working-directory: server
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/booking_hub_ci
+          JWT_SECRET: ci-jwt-secret-min-length-32-characters-xx
+        run: npm test
+      - name: Server integration tests
+        working-directory: server
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/booking_hub_ci
+          JWT_SECRET: ci-jwt-secret-min-length-32-characters-xx
+        run: npm run test:integration
+      - name: Web unit tests
+        working-directory: docuflow-pro-main
+        run: npm test
+
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+            docuflow-pro-main/package-lock.json
+      - name: Install
+        run: |
+          npm install
+          npm run install:all
+      - name: Seed + Playwright
+        env:
+          CI: "true"
+          MONGODB_URI: mongodb://127.0.0.1:27017/booking_hub_ci
+          JWT_SECRET: ci-jwt-secret-min-length-32-characters-xx
+        run: |
+          npm run seed
+          cd docuflow-pro-main && npx playwright install --with-deps chromium && npm run test:e2e

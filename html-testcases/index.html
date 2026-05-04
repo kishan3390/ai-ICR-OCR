@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mahindra Bookings — Test PDFs</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      .gridcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px}
+      .card h4{margin:0 0 6px;font-size:14px}
+      .card p{margin:0 0 10px;color:#6b7280;font-size:12px;line-height:1.4}
+      .card a{display:inline-block;text-decoration:none;background:#0b0b0b;color:#fff;padding:8px 10px;border-radius:10px;font-size:12px}
+      .card a:hover{background:#111}
+      @media (max-width: 720px){ .gridcards{grid-template-columns:1fr} }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <p class="topnote">
+        Open any case → <b>Unit Details</b> + <b>Source Details</b> + applicant fields + <b>PAN</b> / <b>Aadhaar</b> (and passport if NRI) → upload KYC images + other docs → <b>Ctrl+P</b> → “Save as PDF”.
+      </p>
+      <div class="paper" style="padding:16px;border-radius:14px">
+        <div class="header" style="margin:0 0 14px">
+          <div class="brand">
+            <div class="title">Mahindra Lifespaces</div>
+            <div class="sub">Happinest Palghar 2 — Booking pack test cases</div>
+          </div>
+          <div class="meta">
+            <div><b>Folder:</b> <span class="mono">html-testcases/</span></div>
+            <div><b>How to export:</b> Ctrl+P → Save as PDF</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0 0 12px">
+          <h4>Helper — Payment proof image maker</h4>
+          <p>Generate a clean payment proof image (PNG) for upload into any testcase pack.</p>
+          <a href="./payment-proof-maker.html">Open helper</a>
+        </div>
+
+        <div class="card" style="margin:0 0 12px">
+          <h4>Helper — Third-party consent maker</h4>
+          <p>Create a clean third-party payment consent image (PNG) and/or print-to-PDF for upload.</p>
+          <a href="./third-party-consent-maker.html">Open helper</a>
+        </div>
+
+        <div class="gridcards">
+          <div class="card">
+            <h4>Case 01 — Clean pack (Resident)</h4>
+            <p>All values consistent. Upload PAN + Aadhaar images.</p>
+            <a href="./case01_clean.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 02 — Name mismatch + consent letter</h4>
+            <p>Name differs across KYC cards. Consent letter included. Upload consent image.</p>
+            <a href="./case02_name_mismatch_consent.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 03 — DOB mismatch + consent letter</h4>
+            <p>DOB differs (format). Consent letter included. Upload consent image.</p>
+            <a href="./case03_dob_mismatch_consent.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 04 — NRI with passport</h4>
+            <p>NRI booking. Passport required. Upload passport image.</p>
+            <a href="./case04_nri_passport.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 05 — NRI missing passport (negative)</h4>
+            <p>NRI booking but passport not attached (should fail unless added).</p>
+            <a href="./case05_nri_missing_passport.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 06 — Booking amount &gt; 10% + indemnity</h4>
+            <p>High booking amount. Indemnity letter included. Upload indemnity image.</p>
+            <a href="./case06_indemnity_over_10pct.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 07 — Address mismatch (negative)</h4>
+            <p>“Same as Aadhaar” scenario but addresses differ. Should fail.</p>
+            <a href="./case07_address_mismatch.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 08 — PAN mismatch (negative)</h4>
+            <p>Form PAN differs from PAN card. Should fail unless consent attached.</p>
+            <a href="./case08_pan_mismatch.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 09 — Aadhaar mismatch (negative)</h4>
+            <p>Form Aadhaar differs from Aadhaar card. Should fail unless consent attached.</p>
+            <a href="./case09_aadhaar_mismatch.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 10 — Financials edge case</h4>
+            <p>Totals/financial lines crafted as an edge case for review.</p>
+            <a href="./case10_financial_edge.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 11 — Signature mismatch (no consent)</h4>
+            <p>Upload PAN image + applicant signature image that do not match. Should fail.</p>
+            <a href="./case11_signature_mismatch_no_consent.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 12 — Signature mismatch + consent letter</h4>
+            <p>Signature mismatch should be overridden if consent letter is valid. Upload consent + signatures.</p>
+            <a href="./case12_signature_mismatch_with_consent.html">Open case</a>
+          </div>
+          <div class="card">
+            <h4>Case 13 — PDF prefill (MRP0817)</h4>
+            <p>Exact field order + values prefilled from the provided booking PDF. All fields remain editable.</p>
+            <a href="./case13_pdf_prefill_mrp0817.html">Open case</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

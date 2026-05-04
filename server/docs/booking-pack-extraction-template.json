@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Booking Pack Extraction Template (Fixed Keys)",
+  "description": "Fixed key-format for AI extraction from a single booking-pack PDF (booking form + KYC + payment proof + consent pages) PLUS a post-sync CRM/SFDC snapshot. This template is derived from server/src/services/rules.ts validators and server/src/services/mergeExtracted.ts merge rules. Pre-SFDC section is AI-filled from PDF. Post-SFDC section is system-filled from CRM after sync (NOT from PDF).",
+  "type": "object",
+  "required": ["documentTypeGuess", "canonical", "extractedFields", "postSfdc"],
+  "properties": {
+    "documentTypeGuess": {
+      "type": "string",
+      "description": "Short label (e.g. 'Booking Form pack', 'Booking Pack')."
+    },
+    "canonical": {
+      "type": "object",
+      "required": ["booking", "applicant"],
+      "properties": {
+        "booking": {
+          "type": "object",
+          "description": "Primary booking fields used by pre-SFDC validations + merge into Booking record.",
+          "properties": {
+            "unit": { "type": "string", "description": "Unit / flat identifier (e.g. 'HP 02-03-03'). Used by data_review, XL cross-check, SFDC property checks." },
+            "towerName": { "type": "string", "description": "Tower/Building/Wing name if present." },
+            "agreementValue": { "type": ["number", "string"], "description": "Agreement / all-inclusive value. Used by financial + SFDC checks. Prefer number." },
+            "bookingAmountReceived": { "type": ["number", "string"], "description": "Booking amount / amount received. Used by financial + indemnity rule." },
+            "paymentMode": { "type": "string", "description": "NEFT/RTGS/Cheque/Razorpay/Online etc. Used by QL + financial validations." },
+            "taxCode": { "type": "string", "description": "GST1/GST5/GST18 etc. Used by SFDC + financial validations." },
+            "paymentPlanType": { "type": "string", "description": "Payment plan type (e.g. CLP-AH-10-90). Used by payment_plan_validation and SFDC application validation." },
+            "possessionDate": { "type": "string", "description": "Possession/handover date if present. (DD/MM/YYYY preferred, or verbatim text in unitPossessionDateText)" },
+            "unitPossessionDateText": { "type": "string", "description": "Possession date as printed (e.g. '28th Feb 2027')." },
+            "bankName": { "type": "string", "description": "Bank name from payment proof, if available." },
+            "instrumentDate": { "type": "string", "description": "Payment date / instrument date from proof." },
+            "instrumentNumber": { "type": "string", "description": "UTR/Reference/Cheque number from proof." },
+            "sourceName": { "type": "string", "description": "Channel partner/source name block." },
+            "sourceContact": { "type": "string", "description": "Source contact/mobile." },
+            "sourceReraId": { "type": "string", "description": "Source RERA ID if printed." },
+            "typology": { "type": "string", "description": "Typology (e.g. '1 BHK B')." },
+            "reraCarpetArea": { "type": "string", "description": "RERA carpet area text." },
+            "ebvtArea": { "type": "string", "description": "EBVT area text." },
+            "unitFloor": { "type": "string", "description": "Floor number." },
+            "unitFundingSource": { "type": "string", "description": "Source of funding (Bank/Self etc.)." }
+          },
+          "additionalProperties": true
+        },
+        "applicant": {
+          "type": "object",
+          "description": "Primary applicant fields used by QL + KYC cross-check validations.",
+          "properties": {
+            "fullName": { "type": "string", "description": "Applicant name as per booking form." },
+            "dob": { "type": "string", "description": "Applicant DOB from booking form." },
+            "pan": { "type": "string", "description": "PAN typed in booking form (if present)." },
+            "panOnCard": { "type": "string", "description": "PAN read from PAN card photo (10 chars)." },
+            "aadhaarFormEntry": { "type": "string", "description": "Aadhaar typed in booking form (12 digits) if present." },
+            "aadhaarOnCard": { "type": "string", "description": "Aadhaar read from Aadhaar card front (12 digits)." },
+            "aadhaarAddressOnBack": { "type": "string", "description": "Full address from Aadhaar back." },
+            "nameOnPanCard": { "type": "string" },
+            "dobOnPanCard": { "type": "string" },
+            "nameOnAadhaarCard": { "type": "string" },
+            "dobOnAadhaarCard": { "type": "string" },
+            "phone": { "type": "string" },
+            "email": { "type": "string" },
+            "address": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "signature": {
+          "type": "object",
+          "description": "Signature verification block used by signature_validation.",
+          "properties": {
+            "panSignaturePresent": { "type": "boolean" },
+            "formSignaturePresent": { "type": "boolean" },
+            "match": { "type": "boolean" },
+            "confidence": { "type": "number" },
+            "reason": { "type": "string" },
+            "exceptionNeeded": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        "consentLetter": {
+          "type": "object",
+          "description": "KYC consent letter (name/DOB mismatch) extracted by the model. NOTE: this is NOT the third-party payment consent page; third-party consent is validated via extractedFields keys below.",
+          "properties": {
+            "isValid": { "type": "boolean" },
+            "discrepancyExplanation": { "type": "string" },
+            "nameOnAadhaar": { "type": "string" },
+            "nameOnPan": { "type": "string" },
+            "nameOnBookingForm": { "type": "string" },
+            "dobOnAadhaar": { "type": "string" },
+            "dobOnPan": { "type": "string" },
+            "dobOnBookingForm": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "extractedFields": {
+      "type": "object",
+      "description": "Flat fields map. These keys are used directly by validators and should be emitted exactly as written (case-insensitive matching is used server-side, but keep stable names for UI).",
+      "properties": {
+        "Payment Mode": { "type": "string", "description": "From payment proof." },
+        "Bank Name": { "type": "string", "description": "From payment proof." },
+        "Payment proof amount": { "type": "string", "description": "Numeric amount as string." },
+        "Payment proof reference": { "type": "string", "description": "UTR / reference / cheque number." },
+        "Payment proof date": { "type": "string", "description": "Date shown on receipt/advice." },
+        "Payer name": { "type": "string", "description": "Payer/account holder name on payment proof." },
+
+        "Third-party payment consent": { "type": "string", "description": "Consent marker key. Expected value contains 'Present'." },
+        "Applicant name": { "type": "string", "description": "Applicant/buyer name printed on third-party consent page." },
+        "Payer name (third-party)": { "type": "string", "description": "Payer name printed on third-party consent page (can also reuse 'Payer name')." },
+        "Relationship": { "type": "string", "description": "Relationship value printed on consent page. Must NOT be 'Self' when payer != applicant." },
+        "Consent ID": { "type": "string", "description": "Optional unique ID on consent maker page (e.g. 'TPC-0001')." },
+
+        "TDS proof (Form 16B)": { "type": "string", "description": "Presence marker (e.g. 'Present')." },
+        "RERA certificate": { "type": "string", "description": "Presence marker (e.g. 'Present')." }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "postSfdc": {
+      "type": "object",
+      "description": "CRM/SFDC snapshot AFTER sync. This must be populated from CRM API/database, not from booking-pack PDF. Used for post-sync validations (property/offer/application).",
+      "required": ["syncStatus"],
+      "properties": {
+        "syncStatus": {
+          "type": "string",
+          "enum": ["pending", "ready", "synced", "error"],
+          "description": "Same as booking.syncDemoSfdc.status. Post-SFDC validations should only run when this is 'synced'."
+        },
+        "syncedAt": { "type": "string", "description": "ISO timestamp when sync completed." },
+        "property": {
+          "type": "object",
+          "description": "CRM Property-level fields (Unit/Inventory).",
+          "properties": {
+            "unitNumber": { "type": "string", "description": "CRM property unit number." },
+            "area": { "type": ["number", "string"], "description": "Area value (carpet/saleable as per CRM). Optional in demo." },
+            "otherCharges": { "type": ["number", "string"], "description": "Other charges/PLC/club/parking charges. Optional in demo." },
+            "taxCode": { "type": "string", "description": "CRM tax/GST code." },
+            "affordableHousing": { "type": "boolean", "description": "Affordable housing flag/classification in CRM." },
+            "agreementValue": { "type": ["number", "string"], "description": "Agreement value recorded in CRM." }
+          },
+          "additionalProperties": true
+        },
+        "offer": {
+          "type": "object",
+          "description": "CRM Offer-level fields.",
+          "properties": {
+            "offerStatus": { "type": "string", "description": "Offer status (e.g. 'Property Sold', 'Close Won')." },
+            "unitNumber": { "type": "string", "description": "Unit number on the offer." },
+            "taxCode": { "type": "string", "description": "Tax code on the offer." },
+            "agreementValue": { "type": ["number", "string"], "description": "Agreement value on the offer." },
+            "paymentPlanAndCharges": { "type": "string", "description": "Payment plan & charges summary on offer. Optional in demo." }
+          },
+          "additionalProperties": true
+        },
+        "application": {
+          "type": "object",
+          "description": "CRM Application-level fields.",
+          "properties": {
+            "applicants": {
+              "type": "array",
+              "description": "Applicant names + sequence/order on CRM application (primary + co-applicants).",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "fullName": { "type": "string" },
+                  "sequence": { "type": ["number", "string"] },
+                  "pan": { "type": "string" }
+                },
+                "additionalProperties": true
+              }
+            },
+            "paymentReceived": { "type": ["number", "string"], "description": "Payment received in CRM application (booking amount) for 10% check." },
+            "glCode": { "type": "string", "description": "GL code mapping in CRM (if applicable)." },
+            "taxCode": { "type": "string", "description": "Tax code on CRM application." },
+            "agreementValue": { "type": ["number", "string"], "description": "Agreement value on CRM application." },
+            "paymentPlanOpted": { "type": "string", "description": "Payment plan opted/selected on CRM application." },
+            "possessionDate": { "type": "string", "description": "Possession date stored in CRM application (if present)." }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}
+

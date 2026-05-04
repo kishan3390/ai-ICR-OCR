@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case 05 — NRI missing passport</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <script>
+      window.__CASE_DATA__ = {
+        caseName: "Case 05 — NRI missing passport (negative)",
+        packId: "TC-05-NRI-NO-PASSPORT",
+        projectName: "Mahindra Happinest Palghar 2",
+        generatedOn: "13/04/2026",
+        sourceDetails: {
+          sourceName: "Nitin Chaturvedi (Square yards consulting private limited)",
+          sourceContact: "+919892631808",
+          sourceReraId: "",
+        },
+        unitDetails: {
+          typology: "1 BHK B",
+          reraCarpetArea: "328.62 sq.ft. / 30.53 sq.m.",
+          ebvtArea: "61.89 sq.ft. / 5.75 sq.m.",
+          building: "Building 2C",
+          floor: "5",
+          unitNumber: "HP 04-02-09",
+          carParking: "",
+          sourceOfFunding: "Bank",
+          possessionDate: "28th Feb 2027",
+        },
+        prefill: { applicantName: "", applicantDob: "", applicantAddress: "" },
+        flags: { isNri: true, hasConsent: false, hasIndemnity: false },
+        booking: {
+          unit: "HP 04-02-09",
+          tower: "Building 2C",
+          agreementValue: 2950000,
+          bookingAmountReceived: 250000,
+          taxCode: "GST5",
+          paymentMode: "Cheque",
+          paymentPlanType: "CLP",
+          bankName: "SBI",
+          instrumentNumber: "TXN SBI-55667788",
+          instrumentDate: "15/11/2024",
+        },
+        payments: [
+          { paymentId: "PMT-041", dueDate: "15/11/2024", mode: "Cheque", reference: "Cheque 882901", amount: 250000, status: "Received" },
+        ],
+        schedule: [
+          { milestone: "Total booking amount", due: "Booking date", pct: "—", principal: 250000, gst: 0, total: 250000 },
+        ],
+      };
+    </script>
+    <script>
+      fetch("./_case_template.html").then(r=>r.text()).then(html=>{
+        document.open(); document.write(html); document.close();
+      });
+    </script>
+  </body>
+</html>
+

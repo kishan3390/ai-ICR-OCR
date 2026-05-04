@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case 04 — NRI with passport</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <script>
+      window.__CASE_DATA__ = {
+        caseName: "Case 04 — NRI with passport",
+        packId: "TC-04-NRI-PASSPORT",
+        projectName: "Mahindra Happinest Palghar 2",
+        generatedOn: "13/04/2026",
+        sourceDetails: {
+          sourceName: "Nitin Chaturvedi (Square yards consulting private limited)",
+          sourceContact: "+919892631808",
+          sourceReraId: "",
+        },
+        unitDetails: {
+          typology: "1 BHK B",
+          reraCarpetArea: "328.62 sq.ft. / 30.53 sq.m.",
+          ebvtArea: "61.89 sq.ft. / 5.75 sq.m.",
+          building: "Building 2C",
+          floor: "4",
+          unitNumber: "HP 02-04-15",
+          carParking: "",
+          sourceOfFunding: "Bank",
+          possessionDate: "28th Feb 2027",
+        },
+        prefill: {
+          applicantName: "",
+          // Keep DOB consistent with KYC docs (PAN/Aadhaar/Passport) for this case
+          applicantDob: "04/02/1965",
+          applicantAddress: "",
+          // NRI: provide overseas contact + overseas address
+          applicantPhoneOverseas: "+44 7700 900123",
+          applicantAddressOverseas: "221B Baker Street, London, NW1 6XE, United Kingdom",
+        },
+        flags: { isNri: true, hasConsent: false, hasIndemnity: false },
+        booking: {
+          unit: "HP 02-04-15",
+          tower: "Building 2C",
+          agreementValue: 3100000,
+          // Keep booking amount within 10% to avoid indemnity exception in this positive case
+          bookingAmountReceived: 300000,
+          taxCode: "GST5",
+          paymentMode: "RTGS",
+          paymentPlanType: "Down Payment",
+          bankName: "ICICI BANK",
+          instrumentNumber: "UTR ICICI987654321",
+          instrumentDate: "12/11/2024",
+        },
+        payments: [
+          { paymentId: "PMT-031", dueDate: "12/11/2024", mode: "RTGS", reference: "UTR ICICI987654321", amount: 300000, status: "Received" },
+        ],
+        schedule: [
+          { milestone: "Token amount", due: "Booking date", pct: "—", principal: 100000, gst: 0, total: 100000 },
+          { milestone: "Booking amount", due: "Booking date", pct: "—", principal: 200000, gst: 0, total: 200000 },
+          { milestone: "Total booking amount", due: "Booking date", pct: "—", principal: 300000, gst: 0, total: 300000 },
+        ],
+      };
+    </script>
+    <script>
+      fetch("./_case_template.html").then(r=>r.text()).then(html=>{
+        document.open(); document.write(html); document.close();
+      });
+    </script>
+  </body>
+</html>
+

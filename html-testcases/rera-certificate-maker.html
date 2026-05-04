@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RERA Certificate Maker (Testcases)</title>
+    <style>
+      :root{
+        --bg:#0b0b0b;
+        --card:#ffffff;
+        --muted:#6b7280;
+        --border:#e5e7eb;
+        --accent:#e31837;
+      }
+      *{box-sizing:border-box}
+      body{margin:0;font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:#111}
+      .shell{max-width:1050px;margin:22px auto;padding:0 16px 40px}
+      .top{color:#e5e7eb;font-size:13px;line-height:1.5;margin:0 0 12px}
+      .layout{display:grid;grid-template-columns:360px 1fr;gap:14px;align-items:start}
+      @media (max-width: 920px){.layout{grid-template-columns:1fr}}
+      .panel{background:var(--card);border:1px solid #222;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+      .panel .hd{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .panel .hd b{font-size:13px}
+      .panel .bd{padding:14px}
+      label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}
+      input,select{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:13px;outline:none}
+      input:focus,select:focus{border-color:var(--accent)}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .row{margin-bottom:10px}
+      .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      button{appearance:none;border:0;border-radius:12px;padding:10px 12px;font-weight:600;font-size:13px;cursor:pointer}
+      .primary{background:var(--accent);color:#fff}
+      .secondary{background:#111;color:#fff}
+      .ghost{background:#f3f4f6;color:#111}
+      .hint{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45}
+      .doc-wrap{padding:16px;background:#111;border-radius:14px}
+      .doc{width:min(820px, 100%);margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+      .d-hd{padding:14px 16px;border-bottom:3px solid var(--accent);display:flex;justify-content:space-between;gap:12px}
+      .brand{display:flex;flex-direction:column;gap:2px}
+      .brand .t{font-size:15px;font-weight:900}
+      .brand .s{font-size:12px;color:var(--muted)}
+      .meta{text-align:right;font-size:11px;color:var(--muted);line-height:1.5}
+      .d-bd{padding:14px 16px}
+      .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+      .table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+      .table th,.table td{border:1px solid var(--border);padding:8px 10px;vertical-align:top}
+      .table th{background:#fafafa;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+      .footer{padding:10px 16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+      canvas{display:none}
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <p class="top">
+        Fill the details → click <b>Download PNG</b> → upload into testcase “RERA certificate” box.
+      </p>
+
+      <div class="layout">
+        <div class="panel">
+          <div class="hd"><b>RERA certificate inputs</b><span style="font-size:11px;color:var(--muted)">Test helper</span></div>
+          <div class="bd">
+            <div class="row">
+              <label>Project</label>
+              <input id="fProject" value="Mahindra Happinest Palghar 2" />
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>RERA registration no.</label>
+                <input id="fReraNo" class="mono" value="P99000000000" />
+              </div>
+              <div class="row">
+                <label>Certificate issue date</label>
+                <input id="fIssue" value="23/04/2026" />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Valid till</label>
+                <input id="fValidTill" value="28/02/2027" />
+              </div>
+              <div class="row">
+                <label>Unit (reference)</label>
+                <input id="fUnit" value="HP 02-03-03" />
+              </div>
+            </div>
+            <div class="row">
+              <label>Possession date (as per RERA)</label>
+              <input id="fPossession" placeholder="28th Feb 2027" value="" />
+            </div>
+            <div class="row">
+              <label>Promoter / Developer</label>
+              <input id="fPromoter" value="Mahindra Lifespace Developers Ltd." />
+            </div>
+
+            <div class="btns">
+              <button class="primary" id="btnDownload">Download PNG</button>
+              <button class="secondary" id="btnReset" type="button">Reset</button>
+              <button class="ghost" id="btnCopyRera" type="button">Copy RERA no.</button>
+            </div>
+            <div class="hint">
+              Includes keywords: <b>RERA CERTIFICATE</b>, <b>RERA REGISTRATION</b>, validity and possession date for OCR.
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-wrap">
+          <div class="doc" id="doc">
+            <div class="d-hd">
+              <div class="brand">
+                <div class="t">RERA CERTIFICATE (SIMULATED)</div>
+                <div class="s" id="pProject">Mahindra Happinest Palghar 2</div>
+              </div>
+              <div class="meta">
+                <div><b>Issue:</b> <span id="pIssue" class="mono">23/04/2026</span></div>
+                <div><b>Reg. No:</b> <span id="pReraNo" class="mono">P99000000000</span></div>
+              </div>
+            </div>
+            <div class="d-bd">
+              <div style="font-size:12px;color:#111;line-height:1.55">
+                This certificate confirms that the project is registered under <b>RERA</b> and is valid as per details below.
+              </div>
+
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Project</td><td id="pProject2">—</td></tr>
+                  <tr><td>Promoter / Developer</td><td id="pPromoter">—</td></tr>
+                  <tr><td>RERA registration no.</td><td id="pReraNo2" class="mono">—</td></tr>
+                  <tr><td>Issue date</td><td id="pIssue2" class="mono">—</td></tr>
+                  <tr><td>Valid till</td><td id="pValidTill" class="mono">—</td></tr>
+                  <tr><td>Unit (reference)</td><td id="pUnit" class="mono">—</td></tr>
+                  <tr><td>Possession date (as per RERA)</td><td id="pPossession">—</td></tr>
+                </tbody>
+              </table>
+
+              <div style="margin-top:10px;font-size:12px;color:#111;line-height:1.55">
+                Keyword line for OCR: <b>RERA CERTIFICATE</b> / <b>RERA REGISTRATION</b> / <b>VALID TILL</b> / <b>POSSESSION DATE</b>.
+              </div>
+            </div>
+            <div class="footer">
+              <div>Auto-generated for testcases</div>
+              <div class="mono">RERA-<span id="pId">0001</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="cnv"></canvas>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const pad4 = (n) => String(n).padStart(4, "0");
+      const getParam = (k) => {
+        try { return new URLSearchParams(window.location.search).get(k) || ""; }
+        catch { return ""; }
+      };
+
+      const fields = {
+        project: byId("fProject"),
+        reraNo: byId("fReraNo"),
+        issue: byId("fIssue"),
+        validTill: byId("fValidTill"),
+        unit: byId("fUnit"),
+        possession: byId("fPossession"),
+        promoter: byId("fPromoter"),
+      };
+      const out = {
+        project: byId("pProject"),
+        issue: byId("pIssue"),
+        reraNo: byId("pReraNo"),
+        project2: byId("pProject2"),
+        promoter: byId("pPromoter"),
+        reraNo2: byId("pReraNo2"),
+        issue2: byId("pIssue2"),
+        validTill: byId("pValidTill"),
+        unit: byId("pUnit"),
+        possession: byId("pPossession"),
+        id: byId("pId"),
+      };
+
+      function syncPreview(){
+        out.project.textContent = (fields.project.value || "—").trim();
+        out.project2.textContent = out.project.textContent;
+        out.promoter.textContent = (fields.promoter.value || "—").trim();
+        out.reraNo.textContent = (fields.reraNo.value || "—").trim();
+        out.reraNo2.textContent = out.reraNo.textContent;
+        out.issue.textContent = (fields.issue.value || "—").trim();
+        out.issue2.textContent = out.issue.textContent;
+        out.validTill.textContent = (fields.validTill.value || "—").trim();
+        out.unit.textContent = (fields.unit.value || "—").trim();
+        out.possession.textContent = (fields.possession.value || "—").trim();
+      }
+
+      Object.values(fields).forEach((el) => el && el.addEventListener("input", syncPreview));
+
+      (function prefillFromQuery(){
+        const project = getParam("project");
+        const unit = getParam("unit");
+        const possession = getParam("possession");
+        if (project) fields.project.value = project;
+        if (unit) fields.unit.value = unit;
+        if (possession) fields.possession.value = possession;
+      })();
+
+      syncPreview();
+
+      let seq = 1;
+      function nextId(){ seq += 1; out.id.textContent = pad4(seq); }
+
+      function downloadPng(){
+        const cnv = byId("cnv");
+        const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+        const W = 1240, H = 860;
+        cnv.width = Math.floor(W * dpr);
+        cnv.height = Math.floor(H * dpr);
+        cnv.style.width = W + "px";
+        cnv.style.height = H + "px";
+        const ctx = cnv.getContext("2d");
+        if(!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle="#e31837"; ctx.fillRect(0,0,W,14);
+
+        // OCR banner: huge keywords
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="900 44px Inter, Segoe UI, Arial";
+        ctx.fillText("RERA CERTIFICATE  •  MAHARERA  •  POSSESSION DATE", 46, 62);
+        ctx.font="900 26px Inter, Segoe UI, Arial";
+        ctx.fillText("KEYWORDS: RERA CERTIFICATE • RERA REGISTRATION • VALID TILL • POSSESSION", 46, 96);
+
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="900 30px Inter, Segoe UI, Arial";
+        ctx.fillText("RERA CERTIFICATE (SIMULATED)", 46, 142);
+        ctx.fillStyle="#6b7280";
+        ctx.font="650 18px Inter, Segoe UI, Arial";
+        ctx.fillText((fields.project.value || "—").trim(), 46, 170);
+
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="800 18px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        ctx.fillText("Issue: " + (fields.issue.value || "—"), 920, 142);
+        ctx.fillText("Reg. No: " + (fields.reraNo.value || "—"), 920, 170);
+
+        const box = (x,y,w,h) => { ctx.strokeStyle="#e5e7eb"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(x,y,w,h,18); ctx.stroke(); };
+        const row = (k,v,y,mono=false) => {
+          ctx.fillStyle="#6b7280"; ctx.font="800 12px Inter, Segoe UI, Arial";
+          ctx.fillText(String(k).toUpperCase(), 70, y);
+          ctx.fillStyle="#0b0b0b";
+          ctx.font = `900 22px ${mono ? 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace' : 'Inter, Segoe UI, Arial'}`;
+          ctx.fillText(String(v || "—"), 460, y + 20);
+        };
+
+        box(46, 200, 1148, 590);
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="650 16px Inter, Segoe UI, Arial";
+        ctx.fillText("This certificate confirms that the project is registered under RERA and is valid as per details below.", 70, 240);
+
+        let y = 290;
+        row("Project", (fields.project.value || "—").trim(), y); y += 70;
+        row("Promoter / Developer", (fields.promoter.value || "—").trim(), y); y += 70;
+        row("RERA registration no.", (fields.reraNo.value || "—").trim(), y, true); y += 70;
+        row("Issue date", (fields.issue.value || "—").trim(), y, true); y += 70;
+        row("Valid till", (fields.validTill.value || "—").trim(), y, true); y += 70;
+        row("Unit (reference)", (fields.unit.value || "—").trim(), y, true); y += 70;
+        row("Possession date (as per RERA)", (fields.possession.value || "—").trim(), y); y += 70;
+
+        ctx.fillStyle="#6b7280";
+        ctx.font="650 14px Inter, Segoe UI, Arial";
+        ctx.fillText("Keyword line for OCR: RERA CERTIFICATE / MAHARERA / VALID TILL / POSSESSION DATE.", 70, 800);
+
+        ctx.fillStyle="#6b7280";
+        ctx.font="500 14px Inter, Segoe UI, Arial";
+        ctx.fillText("Auto-generated for testcases", 46, 840);
+        ctx.font="800 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        const id = "RERA-" + pad4(seq);
+        ctx.fillText(id, W - 46 - ctx.measureText(id).width, 840);
+
+        const aEl = document.createElement("a");
+        aEl.download = `rera-certificate-${pad4(seq)}.png`;
+        aEl.href = cnv.toDataURL("image/png");
+        aEl.click();
+        nextId();
+      }
+
+      byId("btnDownload").addEventListener("click", (e) => { e.preventDefault(); downloadPng(); });
+      byId("btnReset").addEventListener("click", () => {
+        fields.project.value = "Mahindra Happinest Palghar 2";
+        fields.reraNo.value = "P99000000000";
+        fields.issue.value = "23/04/2026";
+        fields.validTill.value = "28/02/2027";
+        fields.unit.value = "HP 02-03-03";
+        fields.possession.value = "";
+        fields.promoter.value = "Mahindra Lifespace Developers Ltd.";
+        syncPreview();
+      });
+      byId("btnCopyRera").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(String(fields.reraNo.value || "").trim()); } catch {}
+      });
+    </script>
+  </body>
+</html>
+

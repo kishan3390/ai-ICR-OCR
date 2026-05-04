@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment Proof Maker (Testcases)</title>
+    <style>
+      :root{
+        --bg:#0b0b0b;
+        --card:#ffffff;
+        --muted:#6b7280;
+        --border:#e5e7eb;
+        --accent:#e31837;
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background:var(--bg);
+        color:#111;
+      }
+      .shell{
+        max-width:1050px;
+        margin:22px auto;
+        padding:0 16px 40px;
+      }
+      .top{
+        color:#e5e7eb;
+        font-size:13px;
+        line-height:1.5;
+        margin:0 0 12px;
+      }
+      .layout{
+        display:grid;
+        grid-template-columns: 360px 1fr;
+        gap:14px;
+        align-items:start;
+      }
+      @media (max-width: 920px){
+        .layout{grid-template-columns:1fr}
+      }
+      .panel{
+        background:var(--card);
+        border:1px solid #222;
+        border-radius:14px;
+        overflow:hidden;
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+      .panel .hd{
+        padding:12px 14px;
+        border-bottom:1px solid var(--border);
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+      }
+      .panel .hd b{font-size:13px}
+      .panel .bd{padding:14px}
+      label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}
+      input,select{
+        width:100%;
+        border:1px solid var(--border);
+        border-radius:10px;
+        padding:9px 10px;
+        font-size:13px;
+        outline:none;
+      }
+      input:focus,select:focus{border-color:var(--accent)}
+      .grid{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap:10px;
+      }
+      .row{margin-bottom:10px}
+      .btns{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-top:10px;
+      }
+      button{
+        appearance:none;
+        border:0;
+        border-radius:12px;
+        padding:10px 12px;
+        font-weight:600;
+        font-size:13px;
+        cursor:pointer;
+      }
+      .primary{background:var(--accent);color:#fff}
+      .secondary{background:#111;color:#fff}
+      .ghost{background:#f3f4f6;color:#111}
+      .hint{
+        margin-top:10px;
+        font-size:12px;
+        color:var(--muted);
+        line-height:1.45;
+      }
+      /* Receipt preview */
+      .receipt-wrap{
+        padding:16px;
+        background:#111;
+        border-radius:14px;
+      }
+      .receipt{
+        width:min(760px, 100%);
+        margin:0 auto;
+        background:#fff;
+        border:1px solid var(--border);
+        border-radius:16px;
+        overflow:hidden;
+      }
+      .r-hd{
+        padding:14px 16px;
+        border-bottom:3px solid var(--accent);
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:12px;
+      }
+      .brand{
+        display:flex;
+        flex-direction:column;
+        gap:2px;
+      }
+      .brand .t{font-size:15px;font-weight:800}
+      .brand .s{font-size:12px;color:var(--muted)}
+      .meta{
+        text-align:right;
+        font-size:11px;
+        color:var(--muted);
+        line-height:1.5;
+      }
+      .r-bd{padding:14px 16px}
+      .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+      .chip{
+        border:1px solid var(--border);
+        border-radius:999px;
+        padding:4px 9px;
+        font-size:11px;
+        color:#111;
+        background:#fafafa;
+      }
+      .kv{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap:10px 14px;
+      }
+      @media (max-width: 560px){
+        .kv{grid-template-columns:1fr}
+      }
+      .box{
+        border:1px solid var(--border);
+        border-radius:12px;
+        padding:10px 12px;
+      }
+      .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+      .v{margin-top:6px;font-size:14px;font-weight:650}
+      .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+      .amt{
+        font-size:18px;
+        font-weight:900;
+      }
+      .footer{
+        padding:10px 16px;
+        border-top:1px solid var(--border);
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        font-size:11px;
+        color:var(--muted);
+      }
+      canvas{display:none}
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <p class="top">
+        Fill the details → click <b>Download PNG</b> → upload the saved image into the testcase “Payment proof” box.
+        (You can also just take a screenshot of the receipt preview.)
+      </p>
+
+      <div class="layout">
+        <div class="panel">
+          <div class="hd"><b>Payment proof inputs</b><span style="font-size:11px;color:var(--muted)">Test helper</span></div>
+          <div class="bd">
+            <div class="row">
+              <label>Project</label>
+              <input id="fProject" placeholder="Mahindra Happinest Palghar 2" value="Mahindra Happinest Palghar 2" />
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Unit</label>
+                <input id="fUnit" placeholder="HP 02-03-03" value="HP 02-03-03" />
+              </div>
+              <div class="row">
+                <label>Date</label>
+                <input id="fDate" placeholder="DD/MM/YYYY" value="13/04/2026" />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Mode</label>
+                <select id="fMode">
+                  <option>NEFT</option>
+                  <option>RTGS</option>
+                  <option>Cheque</option>
+                  <option>Card Swipe</option>
+                  <option>Razorpay</option>
+                  <option>Online</option>
+                </select>
+              </div>
+              <div class="row">
+                <label>Bank</label>
+                <input id="fBank" placeholder="HDFC Bank" value="HDFC Bank" />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Instrument / Transaction date</label>
+                <input id="fInstrDate" placeholder="DD/MM/YYYY" value="13/04/2026" />
+              </div>
+              <div class="row">
+                <label>Reference / UTR / Txn ID</label>
+                <input id="fRef" class="mono" placeholder="UTR / Cheque / Txn" value="UTR1234ABCD5678" />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Amount (₹)</label>
+                <input id="fAmt" class="mono" placeholder="50000" value="50000" inputmode="numeric" />
+              </div>
+              <div class="row">
+                <label>Payer name (optional)</label>
+                <input id="fName" placeholder="Applicant name" value="" />
+              </div>
+            </div>
+
+            <div class="btns">
+              <button class="primary" id="btnDownload">Download PNG</button>
+              <button class="secondary" id="btnReset" type="button">Reset</button>
+              <button class="ghost" id="btnCopyAmount" type="button">Copy amount</button>
+            </div>
+
+            <div class="hint">
+              Tip: keep <b>Amount</b> exactly same as testcase’s booking amount received to pass the new validation.
+            </div>
+          </div>
+        </div>
+
+        <div class="receipt-wrap">
+          <div class="receipt" id="receipt">
+            <div class="r-hd">
+              <div class="brand">
+                <div class="t" id="pTitle">Payment Receipt</div>
+                <div class="s" id="pProject">Mahindra Happinest Palghar 2</div>
+              </div>
+              <div class="meta">
+                <div><b>Date:</b> <span id="pDate" class="mono">13/04/2026</span></div>
+                <div><b>Unit:</b> <span id="pUnit" class="mono">HP 02-03-03</span></div>
+              </div>
+            </div>
+            <div class="r-bd">
+              <div class="chips">
+                <div class="chip"><b>Mode:</b> <span id="pMode">NEFT</span></div>
+                <div class="chip"><b>Bank:</b> <span id="pBank">HDFC Bank</span></div>
+              </div>
+              <div class="kv">
+                <div class="box">
+                  <div class="k">Amount received</div>
+                  <div class="v amt">₹<span id="pAmt" class="mono">50,000</span></div>
+                </div>
+                <div class="box">
+                  <div class="k">Reference / UTR / Txn ID</div>
+                  <div class="v mono" id="pRef">UTR1234ABCD5678</div>
+                </div>
+                <div class="box">
+                  <div class="k">Instrument / Transaction date</div>
+                  <div class="v mono" id="pInstrDate">13/04/2026</div>
+                </div>
+                <div class="box">
+                  <div class="k">Payer name / Account holder</div>
+                  <div class="v" id="pName">—</div>
+                </div>
+                <div class="box">
+                  <div class="k">Status</div>
+                  <div class="v" id="pStatus">SUCCESS</div>
+                </div>
+              </div>
+            </div>
+            <div class="footer">
+              <div>Auto-generated for testcases</div>
+              <div class="mono">PPF-<span id="pId">0001</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="cnv"></canvas>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const fmtINR = (n) => {
+        try { return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Number(n || 0)); }
+        catch { return String(n ?? ""); }
+      };
+      const cleanMoney = (s) => String(s ?? "").replace(/[^\d.]/g, "");
+      const pad4 = (n) => String(n).padStart(4, "0");
+      const getParam = (k) => {
+        try { return new URLSearchParams(window.location.search).get(k) || ""; }
+        catch { return ""; }
+      };
+
+      const fields = {
+        project: byId("fProject"),
+        unit: byId("fUnit"),
+        date: byId("fDate"),
+        mode: byId("fMode"),
+        bank: byId("fBank"),
+        instrDate: byId("fInstrDate"),
+        ref: byId("fRef"),
+        amt: byId("fAmt"),
+        name: byId("fName"),
+      };
+
+      const out = {
+        project: byId("pProject"),
+        unit: byId("pUnit"),
+        date: byId("pDate"),
+        mode: byId("pMode"),
+        bank: byId("pBank"),
+        ref: byId("pRef"),
+        amt: byId("pAmt"),
+        instrDate: byId("pInstrDate"),
+        name: byId("pName"),
+        id: byId("pId"),
+      };
+
+      function syncPreview(){
+        const a = Number(cleanMoney(fields.amt.value || "0")) || 0;
+        out.project.textContent = fields.project.value || "—";
+        out.unit.textContent = fields.unit.value || "—";
+        out.date.textContent = fields.date.value || "—";
+        out.mode.textContent = fields.mode.value || "—";
+        out.bank.textContent = fields.bank.value || "—";
+        out.ref.textContent = fields.ref.value || "—";
+        out.instrDate.textContent = fields.instrDate.value || "—";
+        out.amt.textContent = fmtINR(a);
+        out.name.textContent = (fields.name.value || "").trim() || "—";
+      }
+
+      Object.values(fields).forEach((el) => el && el.addEventListener("input", syncPreview));
+      fields.mode.addEventListener("change", syncPreview);
+      // Prefill from query params (used by testcase deep-links)
+      (function prefillFromQuery(){
+        const project = getParam("project");
+        const unit = getParam("unit");
+        const date = getParam("date");
+        const mode = getParam("mode");
+        const bank = getParam("bank");
+        const ref = getParam("ref");
+        const instrDate = getParam("instrDate");
+        const amt = getParam("amt");
+        const name = getParam("name");
+
+        if (project) fields.project.value = project;
+        if (unit) fields.unit.value = unit;
+        if (date) fields.date.value = date;
+        if (mode) {
+          const opt = Array.from(fields.mode.options).find((o) => String(o.value).toLowerCase() === String(mode).toLowerCase());
+          if (opt) fields.mode.value = opt.value;
+          else fields.mode.value = mode; // fallback (keeps visible selection text if same)
+        }
+        if (bank) fields.bank.value = bank;
+        if (ref) fields.ref.value = ref;
+        if (instrDate) fields.instrDate.value = instrDate;
+        if (amt) fields.amt.value = cleanMoney(amt);
+        if (name) fields.name.value = name;
+      })();
+      syncPreview();
+
+      let seq = 1;
+      function nextId(){
+        seq += 1;
+        out.id.textContent = pad4(seq);
+      }
+
+      function downloadPng(){
+        // Draw a simple receipt on canvas (no external deps)
+        const cnv = byId("cnv");
+        const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+        const W = 1200, H = 700;
+        cnv.width = Math.floor(W * dpr);
+        cnv.height = Math.floor(H * dpr);
+        cnv.style.width = W + "px";
+        cnv.style.height = H + "px";
+        const ctx = cnv.getContext("2d");
+        if(!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0,0,W,H);
+
+        // Background
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0,0,W,H);
+
+        // Accent bar
+        ctx.fillStyle = "#e31837";
+        ctx.fillRect(0,0,W,10);
+
+        // Title
+        ctx.fillStyle = "#0b0b0b";
+        ctx.font = "800 34px Inter, Segoe UI, Arial";
+        ctx.fillText("Payment Receipt", 46, 70);
+
+        // Meta
+        ctx.font = "600 18px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        ctx.fillText("Date: " + (fields.date.value || "—"), 820, 58);
+        ctx.fillText("Unit: " + (fields.unit.value || "—"), 820, 88);
+
+        ctx.font = "500 18px Inter, Segoe UI, Arial";
+        ctx.fillStyle = "#6b7280";
+        ctx.fillText(fields.project.value || "—", 46, 102);
+
+        // Boxes
+        const box = (x,y,w,h) => {
+          ctx.strokeStyle = "#e5e7eb";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(x,y,w,h,18);
+          ctx.stroke();
+        };
+        const label = (t,x,y) => {
+          ctx.fillStyle = "#6b7280";
+          ctx.font = "700 13px Inter, Segoe UI, Arial";
+          ctx.fillText(t.toUpperCase(), x, y);
+        };
+        const value = (t,x,y,mono=false,bold=false,size=20) => {
+          ctx.fillStyle = "#0b0b0b";
+          const weight = bold ? 800 : 600;
+          const fam = mono ? "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace" : "Inter, Segoe UI, Arial";
+          ctx.font = `${weight} ${size}px ${fam}`;
+          ctx.fillText(t, x, y);
+        };
+
+        // Amount
+        box(46, 140, 520, 160);
+        label("Amount received", 70, 175);
+        const a = Number(cleanMoney(fields.amt.value || "0")) || 0;
+        value("₹" + fmtINR(a), 70, 245, true, true, 44);
+        value("Mode: " + (fields.mode.value || "—"), 70, 285, false, false, 18);
+
+        // Reference
+        box(600, 140, 554, 160);
+        label("Reference / UTR / Txn ID", 624, 175);
+        value((fields.ref.value || "—"), 624, 228, true, true, 24);
+        value("Bank: " + (fields.bank.value || "—"), 624, 268, false, false, 18);
+
+        // Instrument date
+        ctx.fillStyle = "#0b0b0b";
+        ctx.font = "600 18px Inter, Segoe UI, Arial";
+        ctx.fillText("Instrument date: " + (fields.instrDate.value || "—"), 624, 296);
+
+        // Payer (include multiple synonyms for OCR)
+        box(46, 320, 520, 130);
+        label("PAYER NAME / ACCOUNT HOLDER", 70, 355);
+        value(((fields.name.value || "").trim() || "—"), 70, 405, false, true, 24);
+
+        // Status
+        box(600, 320, 554, 130);
+        label("Status", 624, 355);
+        value("SUCCESS", 624, 405, false, true, 26);
+
+        // Footer
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "500 14px Inter, Segoe UI, Arial";
+        ctx.fillText("Auto-generated for testcases", 46, 660);
+        ctx.font = "700 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        const id = "PPF-" + pad4(seq);
+        ctx.fillText(id, W - 46 - ctx.measureText(id).width, 660);
+
+        const aEl = document.createElement("a");
+        aEl.download = `payment-proof-${pad4(seq)}.png`;
+        aEl.href = cnv.toDataURL("image/png");
+        aEl.click();
+        nextId();
+      }
+
+      byId("btnDownload").addEventListener("click", (e) => { e.preventDefault(); downloadPng(); });
+      byId("btnReset").addEventListener("click", () => {
+        fields.project.value = "Mahindra Happinest Palghar 2";
+        fields.unit.value = "HP 02-03-03";
+        fields.date.value = "13/04/2026";
+        fields.mode.value = "NEFT";
+        fields.bank.value = "HDFC Bank";
+        fields.instrDate.value = "13/04/2026";
+        fields.ref.value = "UTR1234ABCD5678";
+        fields.amt.value = "50000";
+        fields.name.value = "";
+        syncPreview();
+      });
+      byId("btnCopyAmount").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(cleanMoney(fields.amt.value || "")); }
+        catch {}
+      });
+    </script>
+  </body>
+</html>
+

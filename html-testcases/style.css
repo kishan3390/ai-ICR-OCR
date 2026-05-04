@@ -1,0 +1,384 @@
+/* Mahindra theme: black + red */
+:root{
+  --ink:#0b0b0b;
+  --muted:#6b7280;
+  --border:#d1d5db;
+  --paper:#ffffff;
+  --accent:#e31837;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:#111;
+  color:var(--ink);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.shell{
+  max-width:980px;
+  margin:24px auto;
+  padding:0 16px 48px;
+}
+
+.topnote{
+  color:#e5e7eb;
+  font-size:13px;
+  line-height:1.5;
+  margin:0 0 12px;
+}
+
+.paper{
+  background:var(--paper);
+  border:1px solid #222;
+  box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+
+.page{
+  padding:22mm 16mm;
+  min-height:297mm;
+  width:210mm;
+  margin:0 auto;
+  position:relative;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  padding-bottom:10px;
+  border-bottom:3px solid var(--accent);
+  margin-bottom:14px;
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.brand .title{
+  font-weight:800;
+  letter-spacing:.2px;
+  font-size:18px;
+}
+.brand .sub{
+  font-size:12px;
+  color:var(--muted);
+}
+.meta{
+  text-align:right;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.45;
+}
+.meta b{color:var(--ink)}
+
+/* Source Details — bordered header + dotted value lines (matches printed booking forms) */
+.source-block{margin-top:14px}
+.source-frame{
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+  background:#fafafa;
+}
+.source-title{
+  text-align:center;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:13px;
+  font-weight:700;
+  padding:8px 10px;
+  border-bottom:1px solid var(--border);
+  color:var(--ink);
+}
+.source-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px 20px;
+  padding:10px 12px 12px;
+  font-size:11px;
+  line-height:1.45;
+  align-items:flex-end;
+}
+.source-cell{
+  flex:1;
+  min-width:min(100%,220px);
+}
+.source-cell label{
+  font-weight:700;
+  color:var(--ink);
+  margin-right:2px;
+}
+.source-value{
+  border:none;
+  border-bottom:1px dotted var(--ink);
+  background:transparent;
+  font:inherit;
+  font-weight:600;
+  color:var(--ink);
+  min-width:140px;
+  width:100%;
+  max-width:100%;
+  padding:0 2px 3px;
+  margin-top:2px;
+}
+.source-value::placeholder{color:#9ca3af;font-weight:400}
+
+/* Unit Details — 3-column grid (Floor Plan / Annexure) */
+.unit-title{font-size:12px;line-height:1.35;padding-left:8px;padding-right:8px}
+.unit-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px 14px;
+  padding:10px 12px 12px;
+  font-size:11px;
+}
+@media(max-width:720px){
+  .unit-grid{grid-template-columns:1fr}
+}
+.unit-grid .unit-cell label{
+  display:block;
+  font-weight:700;
+  margin-bottom:2px;
+  color:var(--ink);
+}
+.unit-grid .unit-cell .source-value{margin-top:0}
+
+.section{
+  margin-top:12px;
+}
+.section h3{
+  margin:0 0 8px;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px 14px;
+}
+.field{
+  border:1px solid var(--border);
+  padding:8px 10px;
+  border-radius:8px;
+}
+.field .label{
+  font-size:10px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.field .value{
+  margin-top:4px;
+  font-size:13px;
+  line-height:1.35;
+  min-height:18px;
+}
+.value .input{
+  width:100%;
+  border:1px dashed transparent;
+  padding:2px 0;
+  outline:none;
+  font:inherit;
+}
+.value .input:focus{
+  border-color:var(--accent);
+}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+.table th,.table td{
+  border:1px solid var(--border);
+  padding:7px 8px;
+  vertical-align:top;
+}
+.table th{
+  background:#fafafa;
+  font-size:10px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.right{text-align:right}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+.small{font-size:11px;color:var(--muted)}
+.pill{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  font-size:11px;
+}
+.pill.ok{border-color:#b7f7c9;background:#ecfdf3;color:#166534}
+.pill.warn{border-color:#fde68a;background:#fffbeb;color:#92400e}
+.pill.fail{border-color:#fecaca;background:#fef2f2;color:#991b1b}
+
+.pagebreak{
+  height:0;
+  break-after:page;
+  page-break-after:always;
+}
+
+.attachments{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+.attach{
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.attach .cap{
+  padding:8px 10px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.attach .cap b{font-size:12px}
+.attach .cap span{font-size:11px;color:var(--muted)}
+.attach .slot{
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.attach input[type="file"]{
+  font-size:12px;
+}
+.preview{
+  width:100%;
+  height:170px;
+  border:1px dashed #cbd5e1;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-size:12px;
+  overflow:hidden;
+  background:#fbfbfb;
+}
+.preview img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* Document uploads (KYC, payment proof): same interaction as signature — full-area click target */
+.doc-slot{
+  position:relative;
+  display:block;
+  width:100%;
+  min-height:170px;
+  cursor:pointer;
+  user-select:none;
+  border:1px dashed #cbd5e1;
+  border-radius:10px;
+  background:#fbfbfb;
+  overflow:hidden;
+}
+.doc-slot.large{
+  min-height:280px;
+}
+.doc-input{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+  z-index:2;
+}
+.doc-hint{
+  position:absolute;
+  left:0;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  pointer-events:none;
+  padding:0 10px;
+  line-height:1.4;
+}
+.doc-ink{
+  position:relative;
+  z-index:1;
+  display:none;
+  width:100%;
+  height:170px;
+  object-fit:contain;
+  background:#fff;
+}
+.doc-ink.large{
+  height:280px;
+}
+
+/* Signature upload: should look like ink on paper */
+.sig-slot{
+  position:relative;
+  display:block;
+  width:100%;
+  min-height:34px;
+  cursor:pointer;
+  user-select:none;
+}
+.sig-input{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+}
+.sig-line{
+  display:block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  letter-spacing:.06em;
+  color:#111;
+}
+.sig-ink{
+  position:absolute;
+  left:6px;
+  right:6px;
+  top:-6px;
+  height:40px;
+  width:calc(100% - 12px);
+  object-fit:contain;
+  object-position:left center;
+  display:none;
+  background:transparent;
+  border:none;
+  /* Helps the signature look like real ink on paper */
+  mix-blend-mode:multiply;
+  filter: contrast(1.15) saturate(0.9);
+}
+
+.footer{
+  position:absolute;
+  left:16mm;
+  right:16mm;
+  bottom:12mm;
+  font-size:10px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+@media print{
+  body{background:#fff}
+  .shell{margin:0;padding:0}
+  .topnote{display:none}
+  .paper{box-shadow:none;border:none}
+  .page{margin:0; width:auto; min-height:auto}
+  .attach input[type="file"],
+  .doc-input{display:none}
+  .value .input{border-color:transparent}
+}
+

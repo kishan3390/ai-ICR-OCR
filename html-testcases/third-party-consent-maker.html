@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Third-party Payment Consent Maker (Testcases)</title>
+    <style>
+      :root{
+        --bg:#0b0b0b;
+        --card:#ffffff;
+        --muted:#6b7280;
+        --border:#e5e7eb;
+        --accent:#e31837;
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background:var(--bg);
+        color:#111;
+      }
+      .shell{max-width:1050px;margin:22px auto;padding:0 16px 40px}
+      .top{color:#e5e7eb;font-size:13px;line-height:1.5;margin:0 0 12px}
+      .layout{display:grid;grid-template-columns:360px 1fr;gap:14px;align-items:start}
+      @media (max-width: 920px){.layout{grid-template-columns:1fr}}
+      .panel{
+        background:var(--card);
+        border:1px solid #222;
+        border-radius:14px;
+        overflow:hidden;
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+      .panel .hd{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .panel .hd b{font-size:13px}
+      .panel .bd{padding:14px}
+      label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}
+      input,select,textarea{
+        width:100%;
+        border:1px solid var(--border);
+        border-radius:10px;
+        padding:9px 10px;
+        font-size:13px;
+        outline:none;
+      }
+      textarea{min-height:78px;resize:vertical}
+      input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .row{margin-bottom:10px}
+      .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      button{appearance:none;border:0;border-radius:12px;padding:10px 12px;font-weight:600;font-size:13px;cursor:pointer}
+      .primary{background:var(--accent);color:#fff}
+      .secondary{background:#111;color:#fff}
+      .ghost{background:#f3f4f6;color:#111}
+      .hint{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45}
+      .doc-wrap{padding:16px;background:#111;border-radius:14px}
+      .doc{
+        width:min(760px, 100%);
+        margin:0 auto;
+        background:#fff;
+        border:1px solid var(--border);
+        border-radius:16px;
+        overflow:hidden;
+      }
+      .d-hd{padding:14px 16px;border-bottom:3px solid var(--accent);display:flex;justify-content:space-between;gap:12px}
+      .brand{display:flex;flex-direction:column;gap:2px}
+      .brand .t{font-size:15px;font-weight:900}
+      .brand .s{font-size:12px;color:var(--muted)}
+      .meta{text-align:right;font-size:11px;color:var(--muted);line-height:1.5}
+      .d-bd{padding:14px 16px}
+      .chip{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 9px;font-size:11px;background:#fafafa;margin:0 8px 10px 0}
+      .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+      .box{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px}
+      .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+      .v{margin-top:6px;font-size:14px;font-weight:650}
+      .para{margin:10px 0 0;font-size:13px;line-height:1.55;color:#111}
+      .footer{padding:10px 16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+      canvas{display:none}
+
+      @media print{
+        body{background:#fff}
+        .shell{max-width:none;margin:0;padding:0}
+        .top,.panel{display:none !important}
+        .layout{display:block}
+        .doc-wrap{padding:0;background:#fff}
+        .doc{border:0;border-radius:0}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <p class="top">
+        Fill the details → click <b>Download PNG</b> (for image uploads) or <b>Print / Save as PDF</b> (Ctrl+P) → upload as consent document.
+      </p>
+
+      <div class="layout">
+        <div class="panel">
+          <div class="hd"><b>Consent letter inputs</b><span style="font-size:11px;color:var(--muted)">Test helper</span></div>
+          <div class="bd">
+            <div class="row">
+              <label>Project</label>
+              <input id="fProject" placeholder="Project name" value="Mahindra Happinest Palghar 2" />
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Unit</label>
+                <input id="fUnit" placeholder="HP 02-03-03" value="HP 02-03-03" />
+              </div>
+              <div class="row">
+                <label>Date</label>
+                <input id="fDate" placeholder="DD/MM/YYYY" value="23/04/2026" />
+              </div>
+            </div>
+            <div class="row">
+              <label>Applicant name (primary)</label>
+              <input id="fApplicant" placeholder="Applicant name" value="" />
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Applicant PAN</label>
+                <input id="fPan" class="mono" placeholder="ABCDE1234F" value="" />
+              </div>
+              <div class="row">
+                <label>Payer name (third-party)</label>
+                <input id="fPayer" placeholder="Payer full name" value="" />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Relationship (optional)</label>
+                <select id="fRelation">
+                  <option>Self</option>
+                  <option>Spouse</option>
+                  <option>Father</option>
+                  <option>Mother</option>
+                  <option>Brother</option>
+                  <option>Sister</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="row">
+                <label>Amount (₹)</label>
+                <input id="fAmt" class="mono" placeholder="50000" value="" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Transaction / UTR / Ref (optional)</label>
+                <input id="fRef" class="mono" placeholder="UTR / Ref" value="" />
+              </div>
+              <div class="row">
+                <label>Mode (optional)</label>
+                <select id="fMode">
+                  <option>NEFT</option>
+                  <option>RTGS</option>
+                  <option>Cheque</option>
+                  <option>Razorpay</option>
+                  <option>Online</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <label>Consent text (editable)</label>
+              <textarea id="fText"></textarea>
+            </div>
+
+            <div class="btns">
+              <button class="primary" id="btnDownload">Download PNG</button>
+              <button class="secondary" id="btnPrint" type="button">Print / Save as PDF</button>
+              <button class="secondary" id="btnReset" type="button">Reset</button>
+              <button class="ghost" id="btnCopyPayer" type="button">Copy payer name</button>
+            </div>
+            <div class="hint">
+              Tip: If payer is the same as applicant, choose relationship <b>Self</b>. If payer is different, keep payer name clearly visible for OCR.
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-wrap">
+          <div class="doc" id="doc">
+            <div class="d-hd">
+              <div class="brand">
+                <div class="t" id="pTitle">THIRD-PARTY PAYMENT CONSENT LETTER</div>
+                <div class="s" id="pProject">Mahindra Happinest Palghar 2</div>
+              </div>
+              <div class="meta">
+                <div><b>Date:</b> <span id="pDate" class="mono">23/04/2026</span></div>
+                <div><b>Unit:</b> <span id="pUnit" class="mono">HP 02-03-03</span></div>
+              </div>
+            </div>
+            <div class="d-bd">
+              <div class="chip"><b>Applicant:</b> <span id="pApplicant">—</span></div>
+              <div class="chip"><b>PAN:</b> <span id="pPan" class="mono">—</span></div>
+              <div class="chip"><b>Payer name:</b> <span id="pPayer">—</span></div>
+              <div class="chip"><b>Relationship:</b> <span id="pRel">Self</span></div>
+              <div class="chip"><b>Amount:</b> ₹<span id="pAmt" class="mono">—</span></div>
+              <div class="chip"><b>Mode:</b> <span id="pMode">NEFT</span></div>
+              <div class="chip"><b>Reference:</b> <span id="pRef" class="mono">—</span></div>
+
+              <div class="box">
+                <div class="k">Consent</div>
+                <p class="para" id="pText"></p>
+              </div>
+
+              <div class="box">
+                <div class="k">Signatures</div>
+                <div class="para" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+                  <div>
+                    <b>Payer signature</b><br/>
+                    _______________________
+                  </div>
+                  <div>
+                    <b>Applicant signature</b><br/>
+                    _______________________
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="footer">
+              <div>Auto-generated for testcases</div>
+              <div class="mono">TPC-<span id="pId">0001</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="cnv"></canvas>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const fmtINR = (n) => {
+        try { return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Number(n || 0)); }
+        catch { return String(n ?? ""); }
+      };
+      const cleanMoney = (s) => String(s ?? "").replace(/[^\d.]/g, "");
+      const pad4 = (n) => String(n).padStart(4, "0");
+      const getParam = (k) => {
+        try { return new URLSearchParams(window.location.search).get(k) || ""; }
+        catch { return ""; }
+      };
+
+      const fields = {
+        project: byId("fProject"),
+        unit: byId("fUnit"),
+        date: byId("fDate"),
+        applicant: byId("fApplicant"),
+        pan: byId("fPan"),
+        payer: byId("fPayer"),
+        rel: byId("fRelation"),
+        amt: byId("fAmt"),
+        ref: byId("fRef"),
+        mode: byId("fMode"),
+        text: byId("fText"),
+      };
+
+      const out = {
+        project: byId("pProject"),
+        unit: byId("pUnit"),
+        date: byId("pDate"),
+        applicant: byId("pApplicant"),
+        pan: byId("pPan"),
+        payer: byId("pPayer"),
+        rel: byId("pRel"),
+        amt: byId("pAmt"),
+        ref: byId("pRef"),
+        mode: byId("pMode"),
+        text: byId("pText"),
+        id: byId("pId"),
+      };
+
+      function buildConsentText(){
+        const proj = (fields.project.value || "—").trim();
+        const unit = (fields.unit.value || "—").trim();
+        const applicant = (fields.applicant.value || "—").trim();
+        const pan = (fields.pan.value || "—").trim();
+        const payer = (fields.payer.value || "—").trim();
+        const rel = (fields.rel.value || "Other").trim();
+        const a = Number(cleanMoney(fields.amt.value || "0")) || 0;
+        const ref = (fields.ref.value || "—").trim();
+        const mode = (fields.mode.value || "—").trim();
+        const date = (fields.date.value || "—").trim();
+        // Keep this minimal; the exported PNG is the primary "document".
+        // Text area remains editable for special cases.
+        return `THIRD-PARTY PAYMENT CONSENT
+Consent ID: TPC-${pad4(seq)}
+
+Payer name: ${payer}
+Applicant/Buyer name: ${applicant}
+Relationship: ${rel}
+Project: ${proj}
+Unit: ${unit}
+Date: ${date}
+Payment mode: ${mode}
+Reference/UTR: ${ref}
+Amount: ₹${fmtINR(a)}
+`;
+      }
+
+      function syncPreview(){
+        const a = Number(cleanMoney(fields.amt.value || "0")) || 0;
+        // Auto-correct relationship: if payer != applicant, "Self" is contradictory.
+        const payer = (fields.payer.value || "").trim();
+        const applicant = (fields.applicant.value || "").trim();
+        const same = payer && applicant && payer.toLowerCase() === applicant.toLowerCase();
+        if (!same && (fields.rel.value || "").toLowerCase() === "self") fields.rel.value = "Other";
+        out.project.textContent = (fields.project.value || "—").trim();
+        out.unit.textContent = (fields.unit.value || "—").trim();
+        out.date.textContent = (fields.date.value || "—").trim();
+        out.applicant.textContent = (fields.applicant.value || "—").trim();
+        out.pan.textContent = (fields.pan.value || "—").trim() || "—";
+        out.payer.textContent = (fields.payer.value || "—").trim();
+        out.rel.textContent = fields.rel.value || "Self";
+        out.amt.textContent = a ? fmtINR(a) : "—";
+        out.ref.textContent = (fields.ref.value || "—").trim();
+        out.mode.textContent = fields.mode.value || "—";
+        out.text.textContent = (fields.text.value || "").trim() || buildConsentText();
+      }
+
+      Object.values(fields).forEach((el) => el && el.addEventListener("input", syncPreview));
+      fields.rel.addEventListener("change", syncPreview);
+      fields.mode.addEventListener("change", syncPreview);
+
+      (function prefillFromQuery(){
+        const project = getParam("project");
+        const unit = getParam("unit");
+        const date = getParam("date");
+        const applicant = getParam("applicant");
+        const pan = getParam("pan");
+        const payer = getParam("payer");
+        const ref = getParam("ref");
+        const amt = getParam("amt");
+        if (project) fields.project.value = project;
+        if (unit) fields.unit.value = unit;
+        if (date) fields.date.value = date;
+        if (applicant) fields.applicant.value = applicant;
+        if (pan) fields.pan.value = pan;
+        if (payer) fields.payer.value = payer;
+        if (ref) fields.ref.value = ref;
+        if (amt) fields.amt.value = cleanMoney(amt);
+        fields.text.value = buildConsentText();
+      })();
+
+      syncPreview();
+
+      let seq = 1;
+      function nextId(){ seq += 1; out.id.textContent = pad4(seq); }
+
+      function downloadPng(){
+        const cnv = byId("cnv");
+        const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+        const W = 1200, H = 820;
+        cnv.width = Math.floor(W * dpr);
+        cnv.height = Math.floor(H * dpr);
+        cnv.style.width = W + "px";
+        cnv.style.height = H + "px";
+        const ctx = cnv.getContext("2d");
+        if(!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle = "#fff"; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle = "#e31837"; ctx.fillRect(0,0,W,14);
+
+        // OCR banner (very large keywords)
+        ctx.fillStyle = "#0b0b0b";
+        ctx.font = "900 40px Inter, Segoe UI, Arial";
+        ctx.fillText("THIRD-PARTY PAYMENT CONSENT", 46, 60);
+        ctx.font = "900 26px Inter, Segoe UI, Arial";
+        ctx.fillText("FIELDS: PAYER NAME • APPLICANT NAME • RELATIONSHIP • AMOUNT • REFERENCE", 46, 94);
+
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "650 18px Inter, Segoe UI, Arial";
+        ctx.fillText((fields.project.value || "—").trim(), 46, 122);
+
+        ctx.fillStyle = "#0b0b0b";
+        ctx.font = "900 30px Inter, Segoe UI, Arial";
+        ctx.fillText("THIRD-PARTY PAYMENT CONSENT (UPLOAD PAGE)", 46, 154);
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "600 18px Inter, Segoe UI, Arial";
+        // (project printed above; keep spacing for readability)
+
+        ctx.fillStyle = "#0b0b0b";
+        ctx.font = "700 18px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        ctx.fillText("Date: " + (fields.date.value || "—"), 860, 124);
+        ctx.fillText("Unit: " + (fields.unit.value || "—"), 860, 154);
+
+        const box = (x,y,w,h) => { ctx.strokeStyle="#e5e7eb"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(x,y,w,h,18); ctx.stroke(); };
+        const label = (t,x,y) => { ctx.fillStyle="#6b7280"; ctx.font="800 12px Inter, Segoe UI, Arial"; ctx.fillText(String(t).toUpperCase(), x, y); };
+        const value = (t,x,y,mono=false,bold=false,size=20) => {
+          ctx.fillStyle="#0b0b0b";
+          const weight = bold ? 900 : 650;
+          const fam = mono ? "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace" : "Inter, Segoe UI, Arial";
+          ctx.font = `${weight} ${size}px ${fam}`;
+          ctx.fillText(t, x, y);
+        };
+
+        // Layout: 2 columns of big labeled fields
+        const a = Number(cleanMoney(fields.amt.value || "0")) || 0;
+        const applicant = (fields.applicant.value || "—").trim() || "—";
+        const pan = ((fields.pan.value || "—").trim() || "—");
+        const payer = (fields.payer.value || "—").trim() || "—";
+        const rel = (fields.rel.value || "Other");
+        const mode = (fields.mode.value || "—");
+        const ref = ((fields.ref.value || "—").trim() || "—");
+
+        // Applicant box
+        box(46, 180, 540, 220);
+        label("APPLICANT NAME", 70, 215);
+        value(applicant, 70, 260, false, true, 30);
+        label("APPLICANT PAN", 70, 300);
+        value(pan, 70, 335, true, true, 24);
+
+        // Payer box
+        box(614, 180, 540, 220);
+        label("PAYER NAME (THIRD-PARTY)", 638, 215);
+        value(payer, 638, 265, false, true, 30);
+        label("RELATIONSHIP", 638, 305);
+        value(rel, 638, 340, false, true, 24);
+
+        // Payment box
+        box(46, 420, 1108, 200);
+        label("PAYMENT", 70, 455);
+        value("AMOUNT: ₹" + (a ? fmtINR(a) : "—"), 70, 500, true, true, 28);
+        value("MODE: " + mode, 70, 540, false, true, 22);
+        value("REFERENCE / UTR: " + ref, 70, 580, true, true, 20);
+
+        // Consent marker box (explicit)
+        box(46, 640, 1108, 150);
+        label("THIRD-PARTY PAYMENT CONSENT", 70, 675);
+        value("CONSENT: PRESENT", 70, 720, false, true, 30);
+        value("PAYER NAME: " + payer, 70, 755, false, true, 18);
+        value("APPLICANT NAME: " + applicant, 70, 780, false, true, 18);
+
+        // Consent ID as a labeled field (helps avoid hallucinated matches)
+        ctx.fillStyle="#6b7280";
+        ctx.font="900 14px Inter, Segoe UI, Arial";
+        ctx.fillText("CONSENT ID:", 760, 705);
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="900 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        ctx.fillText("TPC-" + pad4(seq), 760, 728);
+
+        ctx.fillStyle="#6b7280";
+        ctx.font="500 14px Inter, Segoe UI, Arial";
+        ctx.fillText("Auto-generated for testcases", 46, 810);
+        ctx.font="800 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        const id = "TPC-" + pad4(seq);
+        ctx.fillText(id, W - 46 - ctx.measureText(id).width, 810);
+
+        const aEl = document.createElement("a");
+        aEl.download = `third-party-consent-${pad4(seq)}.png`;
+        aEl.href = cnv.toDataURL("image/png");
+        aEl.click();
+        nextId();
+      }
+
+      byId("btnDownload").addEventListener("click", (e) => { e.preventDefault(); downloadPng(); });
+      byId("btnPrint").addEventListener("click", (e) => { e.preventDefault(); window.print(); });
+      byId("btnReset").addEventListener("click", () => {
+        fields.project.value = "Mahindra Happinest Palghar 2";
+        fields.unit.value = "HP 02-03-03";
+        fields.date.value = "23/04/2026";
+        fields.applicant.value = "";
+        fields.pan.value = "";
+        fields.payer.value = "";
+        fields.rel.value = "Other";
+        fields.amt.value = "";
+        fields.ref.value = "";
+        fields.mode.value = "NEFT";
+        fields.text.value = "";
+        syncPreview();
+      });
+      byId("btnCopyPayer").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(String(fields.payer.value || "").trim()); } catch {}
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Booking Pack</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <p class="topnote">
+        Fill <b>Applicant</b> details, upload <b>KYC documents</b>, then verify <b>Payment</b> details and upload the payment proof image. Export: <b>Ctrl+P</b> → “Save as PDF”.
+      </p>
+
+      <div class="paper">
+        <div class="page">
+          <div class="header">
+            <div class="brand">
+              <div class="title">Mahindra Happinest Palghar 2</div>
+              <div class="sub">Complete Booking Application Form</div>
+            </div>
+            <div class="meta">
+              <div><b>Pack ID:</b> <span id="packId" class="mono"></span></div>
+              <div><b>Case:</b> <span id="caseName"></span></div>
+              <div><b>Generated:</b> <span id="generatedOn"></span></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Booking application form (PDF layout)</h3>
+            <div class="source-frame">
+              <div class="source-title">Customers Details</div>
+              <div style="padding:10px 12px 12px">
+                <div class="small" style="margin-bottom:8px">
+                  This block mirrors the original booking PDF. All fields are editable; cases can prefill values.
+                </div>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:8px 0 10px;background:#fff">1st Applicant Details</div>
+                <div class="unit-grid" style="background:#fff;border:1px solid var(--border);border-radius:6px">
+                  <div class="unit-cell">
+                    <label for="pdfA1Title">Title</label>
+                    <input id="pdfA1Title" class="source-value" type="text" placeholder="Mr/Ms" autocomplete="honorific-prefix" />
+                  </div>
+                  <div class="unit-cell" style="grid-column: span 2">
+                    <label for="pdfA1FullName">Full Name</label>
+                    <input id="pdfA1FullName" class="source-value" type="text" placeholder="Full name" autocomplete="name" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfA1Dob">Date of Birth</label>
+                    <input id="pdfA1Dob" class="source-value mono" type="text" placeholder="YYYY-MM-DD" autocomplete="bday" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfA1Pan">PAN</label>
+                    <input id="pdfA1Pan" class="source-value mono" type="text" placeholder="PAN" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfA1Aadhaar">AADHAAR</label>
+                    <input id="pdfA1Aadhaar" class="source-value mono" type="text" placeholder="Aadhaar" autocomplete="off" />
+                  </div>
+                </div>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">2nd Applicant Details</div>
+                <div class="unit-grid" style="background:#fff;border:1px solid var(--border);border-radius:6px">
+                  <div class="unit-cell">
+                    <label for="pdfA2Title">Title</label>
+                    <input id="pdfA2Title" class="source-value" type="text" placeholder="Mr/Ms" autocomplete="honorific-prefix" />
+                  </div>
+                  <div class="unit-cell" style="grid-column: span 2">
+                    <label for="pdfA2FullName">Full Name</label>
+                    <input id="pdfA2FullName" class="source-value" type="text" placeholder="Full name" autocomplete="name" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfA2Dob">Date of Birth</label>
+                    <input id="pdfA2Dob" class="source-value mono" type="text" placeholder="YYYY-MM-DD" autocomplete="bday" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfA2Pan">PAN</label>
+                    <input id="pdfA2Pan" class="source-value mono" type="text" placeholder="PAN" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfA2Aadhaar">AADHAAR</label>
+                    <input id="pdfA2Aadhaar" class="source-value mono" type="text" placeholder="Aadhaar" autocomplete="off" />
+                  </div>
+                </div>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">
+                  Communication Address <span class="small" style="font-weight:500">(select if same as Aadhaar)</span>
+                  <label class="small" style="float:right;display:flex;gap:8px;align-items:center">
+                    <input id="pdfCommSameAsAadhaar" type="checkbox" />
+                    Same as Aadhaar
+                  </label>
+                </div>
+                <div class="unit-grid" style="background:#fff;border:1px solid var(--border);border-radius:6px">
+                  <div class="unit-cell" style="grid-column: span 2">
+                    <label for="pdfCommLine1">Line 1</label>
+                    <input id="pdfCommLine1" class="source-value" type="text" placeholder="Address line 1" autocomplete="address-line1" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfCommCity">City</label>
+                    <input id="pdfCommCity" class="source-value" type="text" placeholder="City" autocomplete="address-level2" />
+                  </div>
+                  <div class="unit-cell" style="grid-column: span 2">
+                    <label for="pdfCommLine2">Line 2</label>
+                    <input id="pdfCommLine2" class="source-value" type="text" placeholder="Address line 2" autocomplete="address-line2" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfCommState">State</label>
+                    <input id="pdfCommState" class="source-value" type="text" placeholder="State" autocomplete="address-level1" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfCommCountry">Country</label>
+                    <input id="pdfCommCountry" class="source-value" type="text" placeholder="Country" autocomplete="country-name" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfCommPin">Pin Code</label>
+                    <input id="pdfCommPin" class="source-value mono" type="text" placeholder="PIN" autocomplete="postal-code" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfCommPhone1">Phone 1</label>
+                    <input id="pdfCommPhone1" class="source-value mono" type="text" placeholder="+91…" autocomplete="tel" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfCommPhone2">Phone 2</label>
+                    <input id="pdfCommPhone2" class="source-value mono" type="text" placeholder="Optional" autocomplete="tel" />
+                  </div>
+                  <div class="unit-cell" style="grid-column: span 3">
+                    <label for="pdfCommEmail">Email</label>
+                    <input id="pdfCommEmail" class="source-value" type="email" placeholder="email@example.com" autocomplete="email" />
+                  </div>
+                </div>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">
+                  Unit Details – <span class="small" style="font-weight:500">(As per Floor Plan – Annexure)</span>
+                </div>
+                <div class="unit-grid" style="background:#fff;border:1px solid var(--border);border-radius:6px">
+                  <div class="unit-cell">
+                    <label for="pdfUnitTypology">Typology</label>
+                    <input id="pdfUnitTypology" class="source-value" type="text" placeholder="e.g. 1 BHK B" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitReraCarpetArea">RERA Carpet Area</label>
+                    <input id="pdfUnitReraCarpetArea" class="source-value" type="text" placeholder="sq.ft. / sq.m." autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitEbvtArea">EBVT Area</label>
+                    <input id="pdfUnitEbvtArea" class="source-value" type="text" placeholder="sq.ft. / sq.m." autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitBuilding">Building</label>
+                    <input id="pdfUnitBuilding" class="source-value" type="text" placeholder="Building" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitFloor">Floor</label>
+                    <input id="pdfUnitFloor" class="source-value mono" type="text" placeholder="Floor" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitNumber">Unit Number</label>
+                    <input id="pdfUnitNumber" class="source-value mono" type="text" placeholder="HP 02-03-03" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitCarParking">Car Parking</label>
+                    <input id="pdfUnitCarParking" class="source-value" type="text" placeholder="Optional" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitSourceOfFunding">Source of Funding</label>
+                    <input id="pdfUnitSourceOfFunding" class="source-value" type="text" placeholder="Bank / Self" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfUnitPossessionDate">Possession Date</label>
+                    <input id="pdfUnitPossessionDate" class="source-value" type="text" placeholder="28th Feb 2027" autocomplete="off" />
+                  </div>
+                </div>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">Source Details</div>
+                <div class="unit-grid" style="background:#fff;border:1px solid var(--border);border-radius:6px">
+                  <div class="unit-cell" style="grid-column: span 2">
+                    <label for="pdfSourceName">Source Name–</label>
+                    <input id="pdfSourceName" class="source-value" type="text" placeholder="Name (company)" autocomplete="organization" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfSourceMobile">Mobile Number–</label>
+                    <input id="pdfSourceMobile" class="source-value mono" type="text" placeholder="+91…" autocomplete="tel" />
+                  </div>
+                  <div class="unit-cell" style="grid-column: span 3">
+                    <label for="pdfSourceReraId">RERA ID–</label>
+                    <input id="pdfSourceReraId" class="source-value mono" type="text" placeholder="RERA registration no." autocomplete="off" />
+                  </div>
+                </div>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">Booking Meta (for validation)</div>
+                <div class="unit-grid" style="background:#fff;border:1px solid var(--border);border-radius:6px">
+                  <div class="unit-cell">
+                    <label for="pdfPaymentPlanType">Payment Plan Opted</label>
+                    <input id="pdfPaymentPlanType" class="source-value mono" type="text" placeholder="e.g. CLP-AH-10-90" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfPaymentMode">Payment Mode</label>
+                    <input id="pdfPaymentMode" class="source-value" type="text" placeholder="NEFT/RTGS/Cheque/Razorpay" autocomplete="off" />
+                  </div>
+                  <div class="unit-cell">
+                    <label for="pdfTaxCode">Tax Code</label>
+                    <input id="pdfTaxCode" class="source-value mono" type="text" placeholder="GST1 / GST5 / GST18" autocomplete="off" />
+                  </div>
+                </div>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">Payment Details</div>
+                <table class="table" style="background:#fff">
+                  <thead>
+                    <tr>
+                      <th>Payment Due</th>
+                      <th>Due On</th>
+                      <th class="right">Amount</th>
+                      <th>Payment ID</th>
+                      <th>Transaction Id</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdfPaymentDueBody"></tbody>
+                </table>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">Value Sheet – HAPPINEST PALGHAR-2 Phase II</div>
+                <table class="table" style="background:#fff">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdfValueSheetBody"></tbody>
+                </table>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">Cost Breakup</div>
+                <table class="table" style="background:#fff">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th class="right">Principal</th>
+                      <th class="right">GST</th>
+                      <th class="right">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdfCostBreakupBody"></tbody>
+                </table>
+
+                <div class="source-title" style="border:1px solid var(--border);border-radius:6px;margin:12px 0 10px;background:#fff">Payment Schedule</div>
+                <table class="table" style="background:#fff">
+                  <thead>
+                    <tr>
+                      <th>Payment Schedule</th>
+                      <th>% Due</th>
+                      <th class="right">Principal</th>
+                      <th class="right">GST</th>
+                      <th class="right">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdfScheduleBody"></tbody>
+                </table>
+
+                <div class="grid" style="margin-top:10px">
+                  <div class="field">
+                    <div class="label">First/Primary Applicant Signature</div>
+                    <div class="value small" id="pdfPrimarySignNote">—</div>
+                  </div>
+                  <div class="field">
+                    <div class="label">Second/Joint Applicant Signature</div>
+                    <div class="value small" id="pdfJointSignNote">—</div>
+                  </div>
+                  <div class="field">
+                    <div class="label">MHDL Sales Rep. Signature</div>
+                    <div class="value small" id="pdfSalesSignNote">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>KYC documents (upload)</h3>
+            <div class="attachments" style="margin-top:10px">
+              <div class="attach">
+                <div class="cap"><b>PAN card</b><span>Upload image</span></div>
+                <div class="slot">
+                  <div class="doc-slot" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadPan" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgPan" class="doc-ink" alt="PAN preview" />
+                  </div>
+                </div>
+              </div>
+              <div class="attach">
+                <div class="cap"><b>Aadhaar card (front)</b><span>Face &amp; number</span></div>
+                <div class="slot">
+                  <div class="doc-slot" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadAadhaar" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgAadhaar" class="doc-ink" alt="Aadhaar front preview" />
+                  </div>
+                </div>
+              </div>
+              <div class="attach">
+                <div class="cap"><b>Aadhaar card (back)</b><span>Address side</span></div>
+                <div class="slot">
+                  <div class="doc-slot" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image — address printed on the back</span>
+                    <input id="uploadAadhaarBack" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgAadhaarBack" class="doc-ink" alt="Aadhaar back preview" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="attach" id="passportBox">
+                <div class="cap"><b>Passport</b><span>NRI only</span></div>
+                <div class="slot">
+                  <div class="small" style="margin-bottom:4px">Passport No (on document): <input id="passportNo" class="input mono" style="max-width:220px;display:inline-block" placeholder="As on document" autocomplete="off" /></div>
+                  <div class="doc-slot" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadPassport" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgPassport" class="doc-ink" alt="Passport preview" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="attach">
+                <div class="cap"><b>Consent letter</b><span>Name/DOB mismatch</span></div>
+                <div class="slot">
+                  <div class="doc-slot" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadConsent" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgConsent" class="doc-ink" alt="Consent preview" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Payment proof (upload)</h3>
+            <div class="attachments" style="margin-top:10px">
+              <div class="attach">
+                <div class="cap"><b>Payment proof</b><span>Receipt / bank advice</span></div>
+                <div class="slot">
+                  <div class="small" style="margin-bottom:4px">
+                    Need a quick proof image?
+                    <a id="paymentProofMakerLink" href="./payment-proof-maker.html" target="_blank" rel="noreferrer">Open payment proof maker</a>
+                  </div>
+                  <div class="doc-slot large" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadPaymentProof" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgPaymentProof" class="doc-ink large" alt="Payment proof preview" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="attach">
+                <div class="cap"><b>Indemnity letter</b><span>Booking amount &gt; 10%</span></div>
+                <div class="slot">
+                  <div class="doc-slot" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadIndemnity" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgIndemnity" class="doc-ink" alt="Indemnity preview" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Approval checklist documents (upload)</h3>
+            <div class="attachments" style="margin-top:10px">
+              <div class="attach">
+                <div class="cap"><b>Third-party payment consent</b><span>Only if payer is not applicant</span></div>
+                <div class="slot">
+                  <div class="small" style="margin-bottom:4px">
+                    Need a quick consent doc?
+                    <a id="thirdPartyConsentMakerLink" href="./third-party-consent-maker.html" target="_blank" rel="noreferrer">Open consent maker</a>
+                  </div>
+                  <div class="doc-slot large" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadThirdPartyConsent" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgThirdPartyConsent" class="doc-ink large" alt="Third-party consent preview" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="attach">
+                <div class="cap"><b>TDS proof (Form 16B)</b><span>For TDS validation</span></div>
+                <div class="slot">
+                  <div class="small" style="margin-bottom:4px">
+                    Need a quick Form 16B image?
+                    <a id="tdsMakerLink" href="./tds-form16b-maker.html" target="_blank" rel="noreferrer">Open Form 16B maker</a>
+                  </div>
+                  <div class="doc-slot large" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadTdsForm16B" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgTdsForm16B" class="doc-ink large" alt="TDS Form 16B preview" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="attach">
+                <div class="cap"><b>RERA certificate</b><span>For possession vs RERA cross-check</span></div>
+                <div class="slot">
+                  <div class="small" style="margin-bottom:4px">
+                    Need a quick RERA certificate image?
+                    <a id="reraCertMakerLink" href="./rera-certificate-maker.html" target="_blank" rel="noreferrer">Open RERA certificate maker</a>
+                  </div>
+                  <div class="doc-slot large" title="Click to upload image">
+                    <span class="doc-hint">Click to upload image</span>
+                    <input id="uploadReraCertificate" class="doc-input" type="file" accept="image/*" />
+                    <img id="imgReraCertificate" class="doc-ink large" alt="RERA certificate preview" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer">
+            <div>Mahindra Lifespaces — Booking pack</div>
+            <div class="mono">Page 1</div>
+          </div>
+        </div>
+
+        <div class="pagebreak"></div>
+
+        <div class="page">
+          <div class="header">
+            <div class="brand">
+              <div class="title">Attachments</div>
+              <div class="sub">Upload images before saving as PDF</div>
+            </div>
+            <div class="meta">
+              <div><b>Pack ID:</b> <span class="mono" id="packId3"></span></div>
+            </div>
+          </div>
+
+          <div class="attachments">
+            <div class="small" style="padding:10px 0;color:#555">
+              Consent letter and Indemnity letter are captured on Page 1 near KYC and Payment sections.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Declarations</h3>
+            <p class="small">
+              I/We confirm that the information provided above is true and correct to the best of my/our knowledge.
+              I/We agree to the payment schedule and terms stated in this booking pack.
+            </p>
+            <div class="grid" style="margin-top:10px">
+              <div class="field">
+                <div class="label">Applicant signature</div>
+                <div class="value">
+                  <div class="sig-slot" title="Click to upload signature image">
+                    <span class="sig-line">________________________</span>
+                    <input id="uploadApplicantSign" class="sig-input" type="file" accept="image/*" />
+                    <img id="imgApplicantSign" class="sig-ink" alt="Applicant signature" />
+                  </div>
+                  <div class="small" style="margin-top:6px">Tip: upload a clear sign photo (white paper preferred).</div>
+                </div>
+              </div>
+              <div class="field">
+                <div class="label">RM signature</div>
+                <div class="value">________________________</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer">
+            <div>Mahindra Lifespaces — Booking pack</div>
+            <div class="mono">Page 2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Each case file must define window.__CASE_DATA__ before loading template.js
+    </script>
+    <script src="./template.js?v=pdf-layout-1"></script>
+    <script>
+      // Mirror packId + applicant name on all pages
+      window.addEventListener("DOMContentLoaded", () => {
+        const pid = document.getElementById("packId")?.textContent || "";
+        ["packId2","packId3"].forEach((id)=>{ const el=document.getElementById(id); if(el) el.textContent=pid; });
+        const syncName = () => {
+          const n = document.getElementById("applicantNamePrint")?.textContent || "—";
+          const el = document.getElementById("applicantNamePrint2");
+          if(el) el.textContent = n;
+        };
+        syncName();
+        document.getElementById("applicantName")?.addEventListener("input", syncName);
+      });
+    </script>
+  </body>
+</html>
+

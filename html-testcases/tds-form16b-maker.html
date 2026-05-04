@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form 16B / TDS Proof Maker (Testcases)</title>
+    <style>
+      :root{
+        --bg:#0b0b0b;
+        --card:#ffffff;
+        --muted:#6b7280;
+        --border:#e5e7eb;
+        --accent:#e31837;
+      }
+      *{box-sizing:border-box}
+      body{margin:0;font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:#111}
+      .shell{max-width:1050px;margin:22px auto;padding:0 16px 40px}
+      .top{color:#e5e7eb;font-size:13px;line-height:1.5;margin:0 0 12px}
+      .layout{display:grid;grid-template-columns:360px 1fr;gap:14px;align-items:start}
+      @media (max-width: 920px){.layout{grid-template-columns:1fr}}
+      .panel{background:var(--card);border:1px solid #222;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+      .panel .hd{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .panel .hd b{font-size:13px}
+      .panel .bd{padding:14px}
+      label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}
+      input,select{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:13px;outline:none}
+      input:focus,select:focus{border-color:var(--accent)}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .row{margin-bottom:10px}
+      .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      button{appearance:none;border:0;border-radius:12px;padding:10px 12px;font-weight:600;font-size:13px;cursor:pointer}
+      .primary{background:var(--accent);color:#fff}
+      .secondary{background:#111;color:#fff}
+      .ghost{background:#f3f4f6;color:#111}
+      .hint{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45}
+      .doc-wrap{padding:16px;background:#111;border-radius:14px}
+      .doc{width:min(820px, 100%);margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+      .d-hd{padding:14px 16px;border-bottom:3px solid var(--accent);display:flex;justify-content:space-between;gap:12px}
+      .brand{display:flex;flex-direction:column;gap:2px}
+      .brand .t{font-size:15px;font-weight:900}
+      .brand .s{font-size:12px;color:var(--muted)}
+      .meta{text-align:right;font-size:11px;color:var(--muted);line-height:1.5}
+      .d-bd{padding:14px 16px}
+      .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+      .table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+      .table th,.table td{border:1px solid var(--border);padding:8px 10px;vertical-align:top}
+      .table th{background:#fafafa;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+      .footer{padding:10px 16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+      canvas{display:none}
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <p class="top">
+        Fill the details → click <b>Download PNG</b> → upload into testcase “TDS proof (Form 16B)” box.
+      </p>
+
+      <div class="layout">
+        <div class="panel">
+          <div class="hd"><b>Form 16B inputs</b><span style="font-size:11px;color:var(--muted)">Test helper</span></div>
+          <div class="bd">
+            <div class="row">
+              <label>Project</label>
+              <input id="fProject" value="Mahindra Happinest Palghar 2" />
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Unit</label>
+                <input id="fUnit" value="HP 02-03-03" />
+              </div>
+              <div class="row">
+                <label>Possession date (optional)</label>
+                <input id="fPossession" placeholder="28th Feb 2027" value="" />
+              </div>
+            </div>
+
+            <div class="row">
+              <label>Buyer name</label>
+              <input id="fBuyer" placeholder="Applicant name" value="" />
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Buyer PAN</label>
+                <input id="fBuyerPan" class="mono" placeholder="ABCDE1234F" value="" />
+              </div>
+              <div class="row">
+                <label>Seller / Builder</label>
+                <input id="fSeller" value="Mahindra Lifespace Developers Ltd." />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Form 16B / Acknowledgement no.</label>
+                <input id="fAck" class="mono" value="16B-ACK-000123" />
+              </div>
+              <div class="row">
+                <label>Challan / CIN</label>
+                <input id="fCin" class="mono" value="CIN1234567890" />
+              </div>
+            </div>
+            <div class="grid">
+              <div class="row">
+                <label>Deposit date</label>
+                <input id="fDate" placeholder="DD/MM/YYYY" value="23/04/2026" />
+              </div>
+              <div class="row">
+                <label>TDS amount (₹)</label>
+                <input id="fTds" class="mono" placeholder="22000" value="22000" inputmode="numeric" />
+              </div>
+            </div>
+
+            <div class="btns">
+              <button class="primary" id="btnDownload">Download PNG</button>
+              <button class="secondary" id="btnReset" type="button">Reset</button>
+              <button class="ghost" id="btnCopyAck" type="button">Copy ack no.</button>
+            </div>
+            <div class="hint">
+              This is a simplified “Form 16B / TDS proof” image for OCR. The text includes keywords: <b>FORM 16B</b>, <b>TDS</b>, PAN, unit, challan/CIN.
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-wrap">
+          <div class="doc" id="doc">
+            <div class="d-hd">
+              <div class="brand">
+                <div class="t">FORM 16B — TDS CERTIFICATE (SIMULATED)</div>
+                <div class="s" id="pProject">Mahindra Happinest Palghar 2</div>
+              </div>
+              <div class="meta">
+                <div><b>Date:</b> <span id="pDate" class="mono">23/04/2026</span></div>
+                <div><b>Unit:</b> <span id="pUnit" class="mono">HP 02-03-03</span></div>
+              </div>
+            </div>
+            <div class="d-bd">
+              <div style="font-size:12px;color:#111;line-height:1.55">
+                This is to certify that <b>TDS</b> has been deducted and deposited for the property transaction as per Section 194-IA.
+              </div>
+
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Project</td><td id="pProject2">—</td></tr>
+                  <tr><td>Unit</td><td id="pUnit2" class="mono">—</td></tr>
+                  <tr><td>Buyer name</td><td id="pBuyer">—</td></tr>
+                  <tr><td>Buyer PAN</td><td id="pBuyerPan" class="mono">—</td></tr>
+                  <tr><td>Seller / Builder</td><td id="pSeller">—</td></tr>
+                  <tr><td>Form 16B / Acknowledgement no.</td><td id="pAck" class="mono">—</td></tr>
+                  <tr><td>Challan / CIN</td><td id="pCin" class="mono">—</td></tr>
+                  <tr><td>Deposit date</td><td id="pDate2" class="mono">—</td></tr>
+                  <tr><td>TDS amount</td><td>₹<span id="pTds" class="mono">—</span></td></tr>
+                  <tr><td>Possession date (reference)</td><td id="pPossession">—</td></tr>
+                </tbody>
+              </table>
+
+              <div style="margin-top:10px;font-size:12px;color:#111;line-height:1.55">
+                Keyword line for OCR: <b>FORM 16B TDS CERTIFICATE</b> / <b>CHALLAN</b> / <b>CIN</b> / <b>ACKNOWLEDGEMENT</b>.
+              </div>
+            </div>
+            <div class="footer">
+              <div>Auto-generated for testcases</div>
+              <div class="mono">TDS-<span id="pId">0001</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="cnv"></canvas>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const cleanMoney = (s) => String(s ?? "").replace(/[^\d.]/g, "");
+      const pad4 = (n) => String(n).padStart(4, "0");
+      const getParam = (k) => {
+        try { return new URLSearchParams(window.location.search).get(k) || ""; }
+        catch { return ""; }
+      };
+      const fmtINR = (n) => {
+        try { return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Number(n || 0)); }
+        catch { return String(n ?? ""); }
+      };
+
+      const fields = {
+        project: byId("fProject"),
+        unit: byId("fUnit"),
+        possession: byId("fPossession"),
+        buyer: byId("fBuyer"),
+        buyerPan: byId("fBuyerPan"),
+        seller: byId("fSeller"),
+        ack: byId("fAck"),
+        cin: byId("fCin"),
+        date: byId("fDate"),
+        tds: byId("fTds"),
+      };
+      const out = {
+        project: byId("pProject"),
+        date: byId("pDate"),
+        unit: byId("pUnit"),
+        project2: byId("pProject2"),
+        unit2: byId("pUnit2"),
+        buyer: byId("pBuyer"),
+        buyerPan: byId("pBuyerPan"),
+        seller: byId("pSeller"),
+        ack: byId("pAck"),
+        cin: byId("pCin"),
+        date2: byId("pDate2"),
+        tds: byId("pTds"),
+        possession: byId("pPossession"),
+        id: byId("pId"),
+      };
+
+      function syncPreview(){
+        const tds = Number(cleanMoney(fields.tds.value || "0")) || 0;
+        out.project.textContent = (fields.project.value || "—").trim();
+        out.date.textContent = (fields.date.value || "—").trim();
+        out.unit.textContent = (fields.unit.value || "—").trim();
+        out.project2.textContent = out.project.textContent;
+        out.unit2.textContent = out.unit.textContent;
+        out.buyer.textContent = (fields.buyer.value || "—").trim();
+        out.buyerPan.textContent = (fields.buyerPan.value || "—").trim();
+        out.seller.textContent = (fields.seller.value || "—").trim();
+        out.ack.textContent = (fields.ack.value || "—").trim();
+        out.cin.textContent = (fields.cin.value || "—").trim();
+        out.date2.textContent = out.date.textContent;
+        out.tds.textContent = tds ? fmtINR(tds) : "—";
+        out.possession.textContent = (fields.possession.value || "—").trim();
+      }
+
+      Object.values(fields).forEach((el) => el && el.addEventListener("input", syncPreview));
+
+      (function prefillFromQuery(){
+        const project = getParam("project");
+        const unit = getParam("unit");
+        const buyer = getParam("buyer");
+        const buyerPan = getParam("buyerPan");
+        const possession = getParam("possession");
+        if (project) fields.project.value = project;
+        if (unit) fields.unit.value = unit;
+        if (buyer) fields.buyer.value = buyer;
+        if (buyerPan) fields.buyerPan.value = buyerPan;
+        if (possession) fields.possession.value = possession;
+      })();
+
+      syncPreview();
+
+      let seq = 1;
+      function nextId(){ seq += 1; out.id.textContent = pad4(seq); }
+
+      function downloadPng(){
+        const cnv = byId("cnv");
+        const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+        const W = 1240, H = 900;
+        cnv.width = Math.floor(W * dpr);
+        cnv.height = Math.floor(H * dpr);
+        cnv.style.width = W + "px";
+        cnv.style.height = H + "px";
+        const ctx = cnv.getContext("2d");
+        if(!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle="#e31837"; ctx.fillRect(0,0,W,14);
+
+        // OCR banner: huge keywords so it never gets missed after print-to-PDF
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="900 44px Inter, Segoe UI, Arial";
+        ctx.fillText("FORM 16B  •  TDS PROOF  •  TDS CERTIFICATE", 46, 62);
+        ctx.font="900 26px Inter, Segoe UI, Arial";
+        ctx.fillText("KEYWORDS: FORM 16B • TDS • ACKNOWLEDGEMENT • CHALLAN • CIN", 46, 96);
+
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="900 28px Inter, Segoe UI, Arial";
+        ctx.fillText("FORM 16B — TDS CERTIFICATE (SIMULATED)", 46, 142);
+        ctx.fillStyle="#6b7280";
+        ctx.font="650 18px Inter, Segoe UI, Arial";
+        ctx.fillText((fields.project.value || "—").trim(), 46, 170);
+
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="700 18px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        ctx.fillText("Date: " + (fields.date.value || "—"), 900, 142);
+        ctx.fillText("Unit: " + (fields.unit.value || "—"), 900, 170);
+
+        const box = (x,y,w,h) => { ctx.strokeStyle="#e5e7eb"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(x,y,w,h,18); ctx.stroke(); };
+        const row = (k,v,y,mono=false) => {
+          ctx.fillStyle="#6b7280"; ctx.font="800 12px Inter, Segoe UI, Arial";
+          ctx.fillText(String(k).toUpperCase(), 70, y);
+          ctx.fillStyle="#0b0b0b";
+          ctx.font = `800 20px ${mono ? 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace' : 'Inter, Segoe UI, Arial'}`;
+          ctx.fillText(String(v || "—"), 420, y + 18);
+        };
+
+        box(46, 200, 1148, 640);
+        ctx.fillStyle="#0b0b0b";
+        ctx.font="650 16px Inter, Segoe UI, Arial";
+        ctx.fillText("This is to certify that TDS has been deducted and deposited for the property transaction as per Section 194-IA.", 70, 240);
+
+        let y = 290;
+        row("Project", (fields.project.value || "—").trim(), y); y += 62;
+        row("Unit", (fields.unit.value || "—").trim(), y, true); y += 62;
+        row("Buyer name", (fields.buyer.value || "—").trim(), y); y += 62;
+        row("Buyer PAN", (fields.buyerPan.value || "—").trim(), y, true); y += 62;
+        row("Seller / Builder", (fields.seller.value || "—").trim(), y); y += 62;
+        row("Acknowledgement no. (Form 16B)", (fields.ack.value || "—").trim(), y, true); y += 62;
+        row("Challan / CIN", (fields.cin.value || "—").trim(), y, true); y += 62;
+        row("Deposit date", (fields.date.value || "—").trim(), y, true); y += 62;
+        const tds = Number(cleanMoney(fields.tds.value || "0")) || 0;
+        row("TDS amount", "₹" + (tds ? fmtINR(tds) : "—"), y, true); y += 62;
+        row("Possession date (reference)", (fields.possession.value || "—").trim(), y); y += 62;
+
+        ctx.fillStyle="#6b7280";
+        ctx.font="650 14px Inter, Segoe UI, Arial";
+        ctx.fillText("Keyword line for OCR: FORM 16B / TDS / CHALLAN / CIN / ACKNOWLEDGEMENT.", 70, 820);
+
+        ctx.fillStyle="#6b7280";
+        ctx.font="500 14px Inter, Segoe UI, Arial";
+        ctx.fillText("Auto-generated for testcases", 46, 880);
+        ctx.font="800 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+        const id = "TDS-" + pad4(seq);
+        ctx.fillText(id, W - 46 - ctx.measureText(id).width, 880);
+
+        const aEl = document.createElement("a");
+        aEl.download = `tds-form16b-${pad4(seq)}.png`;
+        aEl.href = cnv.toDataURL("image/png");
+        aEl.click();
+        nextId();
+      }
+
+      byId("btnDownload").addEventListener("click", (e) => { e.preventDefault(); downloadPng(); });
+      byId("btnReset").addEventListener("click", () => {
+        fields.project.value = "Mahindra Happinest Palghar 2";
+        fields.unit.value = "HP 02-03-03";
+        fields.possession.value = "";
+        fields.buyer.value = "";
+        fields.buyerPan.value = "";
+        fields.seller.value = "Mahindra Lifespace Developers Ltd.";
+        fields.ack.value = "16B-ACK-000123";
+        fields.cin.value = "CIN1234567890";
+        fields.date.value = "23/04/2026";
+        fields.tds.value = "22000";
+        syncPreview();
+      });
+      byId("btnCopyAck").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(String(fields.ack.value || "").trim()); } catch {}
+      });
+    </script>
+  </body>
+</html>
+
